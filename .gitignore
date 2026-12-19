@@ -1,0 +1,24 @@
+# ---- secrets: NEVER commit these ----
+.env
+.env.*
+!.env.example
+
+# ---- Python ----
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# ---- Node / frontend build ----
+node_modules/
+dist/
+
+# ---- local database (your learning progress lives here) ----
+*.db
+*.sqlite3
+
+# ---- editor / system files ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

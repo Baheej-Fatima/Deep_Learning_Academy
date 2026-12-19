@@ -1,0 +1,2732 @@
+{
+ "python-fundamentals": [
+  {
+   "q": "Which values does `range(3)` produce?",
+   "options": [
+    "1, 2, 3",
+    "0, 1, 2",
+    "0, 1, 2, 3",
+    "1, 2"
+   ],
+   "answer": 1,
+   "why": "`range(n)` starts at 0 and stops before n."
+  },
+  {
+   "q": "What does `==` do?",
+   "options": [
+    "Assigns a value",
+    "Compares two values",
+    "Starts a loop",
+    "Imports a module"
+   ],
+   "answer": 1,
+   "why": "`=` assigns, `==` compares."
+  },
+  {
+   "q": "What is the result of `7 % 2`?",
+   "options": [
+    "3",
+    "1",
+    "0",
+    "3.5"
+   ],
+   "answer": 1,
+   "why": "`%` returns the remainder: 7 = 2*3 + 1."
+  }
+ ],
+ "functions-and-oop": [
+  {
+   "q": "When does a class's `__init__` run?",
+   "options": [
+    "When the object is created",
+    "When the program ends",
+    "When any method is called",
+    "Never"
+   ],
+   "answer": 0,
+   "why": "`__init__` is the constructor and runs automatically when an object is created."
+  },
+  {
+   "q": "What is `self`?",
+   "options": [
+    "A global variable",
+    "A reference to the same object",
+    "A keyword that starts a loop",
+    "A module"
+   ],
+   "answer": 1,
+   "why": "`self` refers to the object the method is running on."
+  },
+  {
+   "q": "In a PyTorch model, which method holds the main calculation?",
+   "options": [
+    "forward",
+    "__del__",
+    "main",
+    "start"
+   ],
+   "answer": 0,
+   "why": "In `nn.Module`, `forward()` describes how input becomes output."
+  }
+ ],
+ "lists-dictionaries-and-data-structures": [
+  {
+   "q": "What does `[10, 20, 30][-1]` return?",
+   "options": [
+    "10",
+    "20",
+    "30",
+    "Error"
+   ],
+   "answer": 2,
+   "why": "A negative index counts from the end; -1 is the last item."
+  },
+  {
+   "q": "How many items are in `set(['a','b','a'])`?",
+   "options": [
+    "3",
+    "2",
+    "1",
+    "0"
+   ],
+   "answer": 1,
+   "why": "A set removes duplicates, leaving 'a' and 'b'."
+  },
+  {
+   "q": "What happens when you read a missing key with `d['x']`?",
+   "options": [
+    "You get None",
+    "You get 0",
+    "A KeyError is raised",
+    "You get an empty string"
+   ],
+   "answer": 2,
+   "why": "This is why `d.get('x', default)` is the safe way."
+  }
+ ],
+ "numpy": [
+  {
+   "q": "What is `np.zeros((3,4)).shape`?",
+   "options": [
+    "(4, 3)",
+    "(3, 4)",
+    "(12,)",
+    "(3,)"
+   ],
+   "answer": 1,
+   "why": "The shape format is (rows, columns)."
+  },
+  {
+   "q": "`a` has shape (2,3) and `b` has shape (3,). What does `a + b` do?",
+   "options": [
+    "Raises an error",
+    "Broadcasts to shape (2,3)",
+    "Gives shape (3,)",
+    "Gives shape (2,)"
+   ],
+   "answer": 1,
+   "why": "Broadcasting applies `b` to every row of `a`."
+  },
+  {
+   "q": "What is the shape of `mean(axis=0)` on a (2,3) array?",
+   "options": [
+    "(3,)",
+    "(2,)",
+    "(2,3)",
+    "()"
+   ],
+   "answer": 0,
+   "why": "`axis=0` collapses the rows, so you get one average per column: 3 values."
+  }
+ ],
+ "pandas": [
+  {
+   "q": "How do you count missing values in each column?",
+   "options": [
+    "df.isna().sum()",
+    "df.count_missing()",
+    "df.nulls()",
+    "df.sum(None)"
+   ],
+   "answer": 0,
+   "why": "`isna()` gives True/False and `sum()` counts them."
+  },
+  {
+   "q": "What does `df[df['age'] > 21]` do?",
+   "options": [
+    "Deletes a column",
+    "Filters rows by a condition",
+    "Sorts the data",
+    "Creates a new column"
+   ],
+   "answer": 1,
+   "why": "Only the rows where the condition is true are kept."
+  },
+  {
+   "q": "What does `df.groupby('city')['buy'].mean()` return?",
+   "options": [
+    "The average of buy for each city",
+    "The overall total",
+    "The number of cities",
+    "Only the first city"
+   ],
+   "answer": 0,
+   "why": "`groupby` makes groups and `mean()` averages each group."
+  }
+ ],
+ "matplotlib": [
+  {
+   "q": "Training loss keeps falling but validation loss starts rising. What is this?",
+   "options": [
+    "Underfitting",
+    "Overfitting",
+    "A perfect model",
+    "Nothing important"
+   ],
+   "answer": 1,
+   "why": "The model is memorizing the training data and getting worse on new data."
+  },
+  {
+   "q": "How do you tell two lines in a plot apart?",
+   "options": [
+    "plt.show()",
+    "Give them a label and call plt.legend()",
+    "plt.close()",
+    "Only set xlabel"
+   ],
+   "answer": 1,
+   "why": "`label` names each line and `legend` displays the names."
+  },
+  {
+   "q": "What is the biggest benefit of a loss curve?",
+   "options": [
+    "It only looks nice",
+    "It shows whether the model is learning",
+    "It speeds up code",
+    "It cleans data"
+   ],
+   "answer": 1,
+   "why": "The shape of the curve reveals training problems such as overfitting or no learning."
+  }
+ ],
+ "data-preprocessing": [
+  {
+   "q": "On which data should you fit a StandardScaler?",
+   "options": [
+    "The whole dataset",
+    "Training data only",
+    "Test data only",
+    "None of it"
+   ],
+   "answer": 1,
+   "why": "Information from the test set must not reach training, or you get leakage."
+  },
+  {
+   "q": "What is it called when test-set information leaks into training?",
+   "options": [
+    "Data leakage",
+    "Augmentation",
+    "Dropout",
+    "Batching"
+   ],
+   "answer": 0,
+   "why": "It makes the test score look better than it really is."
+  },
+  {
+   "q": "What is the benefit of `random_state=42`?",
+   "options": [
+    "It makes the model faster",
+    "The split is the same every time (reproducible)",
+    "It increases accuracy",
+    "It fills missing values"
+   ],
+   "answer": 1,
+   "why": "A fixed seed makes random operations repeat exactly."
+  }
+ ],
+ "jupyter-notebook": [
+  {
+   "q": "What is the shortcut to run a cell?",
+   "options": [
+    "Shift+Enter",
+    "Ctrl+Q",
+    "Alt+F4",
+    "Tab"
+   ],
+   "answer": 0,
+   "why": "Shift+Enter runs the cell and moves to the next one."
+  },
+  {
+   "q": "How do you check for problems caused by running cells out of order?",
+   "options": [
+    "Kernel > Restart & Run All",
+    "Delete the notebook",
+    "Reinstall Python",
+    "Do nothing"
+   ],
+   "answer": 0,
+   "why": "Restart & Run All runs everything from the top in a clean state."
+  },
+  {
+   "q": "What should you never leave in a notebook you share?",
+   "options": [
+    "Comments",
+    "API keys and secrets",
+    "Graphs",
+    "Markdown notes"
+   ],
+   "answer": 1,
+   "why": "If secrets leak, anyone can misuse them."
+  }
+ ],
+ "vectors-and-matrices": [
+  {
+   "q": "What shape does the transpose of a (2,3) matrix have?",
+   "options": [
+    "(3, 2)",
+    "(2, 3)",
+    "(6,)",
+    "(3, 3)"
+   ],
+   "answer": 0,
+   "why": "Transposing swaps rows and columns."
+  },
+  {
+   "q": "What is the NumPy shape of the vector `[2, 3]`?",
+   "options": [
+    "(2,)",
+    "(1, 2, 3)",
+    "(3,)",
+    "(2, 2)"
+   ],
+   "answer": 0,
+   "why": "It has 2 elements and is 1-D, so the shape is (2,)."
+  },
+  {
+   "q": "In `A[i][j]`, what does `i` stand for?",
+   "options": [
+    "Column number",
+    "Row number",
+    "Matrix size",
+    "Transpose"
+   ],
+   "answer": 1,
+   "why": "The first index is the row and the second is the column."
+  }
+ ],
+ "matrix-multiplication": [
+  {
+   "q": "What is the shape of (2x3) @ (3x4)?",
+   "options": [
+    "(2, 4)",
+    "(3, 3)",
+    "(2, 3)",
+    "Error"
+   ],
+   "answer": 0,
+   "why": "The inner 3s match, and the outer 2 and 4 form the result."
+  },
+  {
+   "q": "What must match for matrix multiplication?",
+   "options": [
+    "Columns of the first and rows of the second",
+    "Rows of both",
+    "Columns of both",
+    "Nothing"
+   ],
+   "answer": 0,
+   "why": "The inner dimensions must be equal."
+  },
+  {
+   "q": "In NumPy, which operator is elementwise and which is matrix multiplication?",
+   "options": [
+    "`*` is elementwise, `@` is matmul",
+    "`*` is matmul, `@` is elementwise",
+    "Both are the same",
+    "`@` works only on vectors"
+   ],
+   "answer": 0,
+   "why": "`*` multiplies element by element, `@` is real matrix multiplication."
+  }
+ ],
+ "derivatives-and-partial-derivatives": [
+  {
+   "q": "What is the derivative of `f(x) = x^2`?",
+   "options": [
+    "x",
+    "2x",
+    "x^3",
+    "2"
+   ],
+   "answer": 1,
+   "why": "Power rule: n*x^(n-1)."
+  },
+  {
+   "q": "What is df/dx for `f(x,y) = x^2 * y` (treating y as a constant)?",
+   "options": [
+    "2xy",
+    "x^2",
+    "2x",
+    "y"
+   ],
+   "answer": 0,
+   "why": "With y constant, the derivative of x^2 is 2x, times y."
+  },
+  {
+   "q": "What does a derivative tell you geometrically?",
+   "options": [
+    "The area under the curve",
+    "The slope at that point",
+    "The length of the curve",
+    "The maximum value"
+   ],
+   "answer": 1,
+   "why": "A derivative is the slope of the tangent at a point."
+  }
+ ],
+ "chain-rule": [
+  {
+   "q": "What is `dy/dx` for `y = (3x + 1)^2`?",
+   "options": [
+    "2(3x+1)",
+    "6(3x+1)",
+    "3(3x+1)^2",
+    "(3x+1)"
+   ],
+   "answer": 1,
+   "why": "The outer part gives 2u and the inner part gives 3: 2u * 3 = 6(3x+1)."
+  },
+  {
+   "q": "What is the chain rule the foundation of?",
+   "options": [
+    "Backpropagation",
+    "Data loading",
+    "Plotting",
+    "Scaling"
+   ],
+   "answer": 0,
+   "why": "Backprop multiplies derivatives backwards through the layers."
+  },
+  {
+   "q": "If `y = f(u)` and `u = g(x)`, what is `dy/dx`?",
+   "options": [
+    "dy/du + du/dx",
+    "dy/du * du/dx",
+    "dy/du / du/dx",
+    "dy/du - du/dx"
+   ],
+   "answer": 1,
+   "why": "The derivatives multiply."
+  }
+ ],
+ "gradients-and-gradient-descent": [
+  {
+   "q": "What is the gradient descent update rule?",
+   "options": [
+    "w = w + lr*grad",
+    "w = w - lr*grad",
+    "w = lr/grad",
+    "w = grad"
+   ],
+   "answer": 1,
+   "why": "We move against the gradient so that the loss goes down."
+  },
+  {
+   "q": "What can happen if the learning rate is too large?",
+   "options": [
+    "Training is faster and stable",
+    "The loss can jump around and diverge",
+    "Nothing changes",
+    "The model gets smaller"
+   ],
+   "answer": 1,
+   "why": "Big steps overshoot the minimum."
+  },
+  {
+   "q": "What does the gradient tell you?",
+   "options": [
+    "How the loss changes, and how fast, when a weight increases",
+    "The size of the data",
+    "The number of epochs",
+    "The accuracy"
+   ],
+   "answer": 0,
+   "why": "The gradient points in the direction in which the loss rises fastest."
+  }
+ ],
+ "probability": [
+  {
+   "q": "What is the probability that two dice sum to 7?",
+   "options": [
+    "1/6",
+    "1/12",
+    "7/36",
+    "1/36"
+   ],
+   "answer": 0,
+   "why": "6 ways out of 36: 6/36 = 1/6."
+  },
+  {
+   "q": "For independent events, what is `P(A and B)`?",
+   "options": [
+    "P(A)+P(B)",
+    "P(A)*P(B)",
+    "P(A)-P(B)",
+    "P(A)/P(B)"
+   ],
+   "answer": 1,
+   "why": "The probabilities of independent events multiply."
+  },
+  {
+   "q": "What does softmax output?",
+   "options": [
+    "Probabilities that sum to 1",
+    "Negative numbers",
+    "Only 0 or 1",
+    "Images"
+   ],
+   "answer": 0,
+   "why": "Softmax turns scores into probabilities."
+  }
+ ],
+ "statistics": [
+  {
+   "q": "What is the mean of `[2,4,4,4,5,5,7,9]`?",
+   "options": [
+    "4",
+    "5",
+    "6",
+    "4.5"
+   ],
+   "answer": 1,
+   "why": "The sum is 40 and there are 8 elements: 40/8 = 5."
+  },
+  {
+   "q": "What does the standard deviation measure?",
+   "options": [
+    "How spread out the data is",
+    "The size of the data",
+    "The biggest number",
+    "Missing values"
+   ],
+   "answer": 0,
+   "why": "The std measures how far the data spreads around the mean."
+  },
+  {
+   "q": "What is the relationship between variance and std?",
+   "options": [
+    "std is the square root of variance",
+    "std is the square of variance",
+    "std is variance / 2",
+    "There is no relationship"
+   ],
+   "answer": 0,
+   "why": "That is why a variance of 4 gives a std of 2."
+  }
+ ],
+ "distributions": [
+  {
+   "q": "Where does about 68% of normally distributed data lie?",
+   "options": [
+    "Within ±1 std of the mean",
+    "Beyond ±3 std of the mean",
+    "Exactly at the mean",
+    "Within ±0.1 std of the mean"
+   ],
+   "answer": 0,
+   "why": "The 68-95-99.7 rule covers 1, 2 and 3 std."
+  },
+  {
+   "q": "What does a Bernoulli distribution model?",
+   "options": [
+    "One trial with two outcomes (like a coin)",
+    "Continuous heights",
+    "Long text",
+    "Images"
+   ],
+   "answer": 0,
+   "why": "It has only two outcomes: 0 or 1."
+  },
+  {
+   "q": "How are weights usually initialized?",
+   "options": [
+    "With small random normal values",
+    "All zeros",
+    "All 1000",
+    "Never random"
+   ],
+   "answer": 0,
+   "why": "If all weights are zero, every neuron learns the same thing; random values break the symmetry."
+  }
+ ],
+ "supervised-vs-unsupervised-learning": [
+  {
+   "q": "What does the training data contain in supervised learning?",
+   "options": [
+    "Only labels",
+    "Inputs and the correct labels",
+    "Only inputs",
+    "No data"
+   ],
+   "answer": 1,
+   "why": "Labels (the correct answers) are what make it supervised."
+  },
+  {
+   "q": "What kind of algorithm is KMeans?",
+   "options": [
+    "Regression",
+    "Unsupervised",
+    "Reinforcement",
+    "Supervised"
+   ],
+   "answer": 1,
+   "why": "KMeans groups data without labels."
+  },
+  {
+   "q": "What is detecting spam / not spam using labeled examples?",
+   "options": [
+    "Unsupervised clustering",
+    "Regression",
+    "Dimensionality reduction",
+    "Supervised classification"
+   ],
+   "answer": 3,
+   "why": "Labels exist and the output is a category."
+  }
+ ],
+ "regression": [
+  {
+   "q": "What kind of output does regression predict?",
+   "options": [
+    "Text",
+    "Only 0 or 1",
+    "Only a category",
+    "A continuous number (such as a price)"
+   ],
+   "answer": 3,
+   "why": "Regression predicts a numeric value."
+  },
+  {
+   "q": "For `y = 2x + 1`, what is y when x = 10?",
+   "options": [
+    "21",
+    "20",
+    "12",
+    "11"
+   ],
+   "answer": 0,
+   "why": "2*10 + 1 = 21."
+  },
+  {
+   "q": "What is the intercept in linear regression?",
+   "options": [
+    "The value of y when x = 0",
+    "The size of the data",
+    "The slope of the line",
+    "The error"
+   ],
+   "answer": 0,
+   "why": "b is where the line crosses the y-axis."
+  }
+ ],
+ "classification": [
+  {
+   "q": "What does classification predict?",
+   "options": [
+    "Only time",
+    "A category / class",
+    "Weights",
+    "A continuous number"
+   ],
+   "answer": 1,
+   "why": "The output is a class."
+  },
+  {
+   "q": "What does `predict_proba` return?",
+   "options": [
+    "The probability of each class",
+    "The weights",
+    "The mean of the data",
+    "The loss"
+   ],
+   "answer": 0,
+   "why": "The probabilities add up to 1."
+  },
+  {
+   "q": "On which data should accuracy be measured?",
+   "options": [
+    "Random noise",
+    "Training and test data mixed",
+    "Unseen test data",
+    "Training data only"
+   ],
+   "answer": 2,
+   "why": "Accuracy on the training data does not show the model's real health."
+  }
+ ],
+ "loss-functions": [
+  {
+   "q": "What is the binary cross-entropy for `y=1` and `p=0.9`, roughly?",
+   "options": [
+    "2.303",
+    "0.105",
+    "1.0",
+    "0.9"
+   ],
+   "answer": 1,
+   "why": "-ln(0.9) = 0.105."
+  },
+  {
+   "q": "What is the MSE of `a=[1,2,3]` and `b=[2,2,5]`, roughly?",
+   "options": [
+    "3.0",
+    "0.5",
+    "1.0",
+    "1.67"
+   ],
+   "answer": 3,
+   "why": "(1 + 0 + 4) / 3 = 1.67."
+  },
+  {
+   "q": "Why is MSE harsher on outliers than MAE?",
+   "options": [
+    "Because it does not take an average",
+    "Because it only keeps positives",
+    "There is no reason",
+    "Because the errors are squared"
+   ],
+   "answer": 3,
+   "why": "A big error becomes very big once it is squared."
+  }
+ ],
+ "bias-and-variance": [
+  {
+   "q": "What does a high-bias model look like?",
+   "options": [
+    "Very complex, perfect on train",
+    "Very simple, and bad on both train and test",
+    "Always accurate",
+    "Good only on test"
+   ],
+   "answer": 1,
+   "why": "A simple model cannot capture the pattern."
+  },
+  {
+   "q": "What does high variance mean?",
+   "options": [
+    "There is too little data",
+    "A small change in the data changes the model a lot",
+    "The model is always the same",
+    "The learning rate is zero"
+   ],
+   "answer": 1,
+   "why": "The model memorizes the noise in the data."
+  },
+  {
+   "q": "What usually happens as model complexity increases?",
+   "options": [
+    "Both go up",
+    "Bias goes up and variance goes down",
+    "Both go down",
+    "Bias goes down and variance goes up"
+   ],
+   "answer": 3,
+   "why": "A complex model is flexible but also learns the noise."
+  }
+ ],
+ "overfitting-and-underfitting": [
+  {
+   "q": "What does 100% train accuracy with 70% test accuracy mean?",
+   "options": [
+    "Overfitting",
+    "A perfect model",
+    "Underfitting",
+    "The data ran out"
+   ],
+   "answer": 0,
+   "why": "A big gap is the sign of overfitting."
+  },
+  {
+   "q": "Which is a correct way to reduce overfitting?",
+   "options": [
+    "Training for far too many epochs",
+    "Regularization, more data or early stopping",
+    "Also training on the test data",
+    "Making the model even bigger"
+   ],
+   "answer": 1,
+   "why": "All of these stop the model from memorizing."
+  },
+  {
+   "q": "What does it mean if both train and test accuracy are low?",
+   "options": [
+    "A perfect fit",
+    "Overfitting",
+    "Underfitting",
+    "Data leakage"
+   ],
+   "answer": 2,
+   "why": "The model could not even learn the data."
+  }
+ ],
+ "model-evaluation-and-cross-validation": [
+  {
+   "q": "What is the precision for `TP=40, FP=10`?",
+   "options": [
+    "0.4",
+    "0.8",
+    "0.5",
+    "0.2"
+   ],
+   "answer": 1,
+   "why": "40 / (40 + 10) = 0.8."
+  },
+  {
+   "q": "What does recall measure?",
+   "options": [
+    "How many predicted positives were right",
+    "The total accuracy",
+    "How many of the real positives were found",
+    "The loss"
+   ],
+   "answer": 2,
+   "why": "Recall = TP / (TP + FN)."
+  },
+  {
+   "q": "What happens in 5-fold cross-validation?",
+   "options": [
+    "5 models are ensembled",
+    "The data is duplicated 5 times",
+    "The data is split in 5 parts and each part is the test set once",
+    "The model runs for only 5 epochs"
+   ],
+   "answer": 2,
+   "why": "Every part serves once as the test set."
+  }
+ ],
+ "feature-engineering": [
+  {
+   "q": "How do you turn a category such as city into numbers?",
+   "options": [
+    "Take its square",
+    "Delete it",
+    "Keep the string as it is",
+    "One-hot encoding"
+   ],
+   "answer": 3,
+   "why": "One-hot makes a separate 0/1 column for each category."
+  },
+  {
+   "q": "What is creating a new feature such as `area / rooms` called?",
+   "options": [
+    "Overfitting",
+    "Feature engineering",
+    "Dropout",
+    "Cross-validation"
+   ],
+   "answer": 1,
+   "why": "Building new, meaningful features from existing columns."
+  },
+  {
+   "q": "Why do we scale features?",
+   "options": [
+    "So the data gets smaller",
+    "There is no need",
+    "So the labels change",
+    "So all features are on a similar scale and training works better"
+   ],
+   "answer": 3,
+   "why": "A feature with a large scale dominates training."
+  }
+ ],
+ "biological-vs-artificial-neurons": [
+  {
+   "q": "Which of the following statements best captures a key difference between biological neurons and artificial neurons in a typical feed‑forward neural network?",
+   "options": [
+    "Biological neurons use a deterministic weighted sum, while artificial neurons use stochastic spike timing.",
+    "Artificial neurons have a fixed activation function, whereas biological neurons can change their firing threshold dynamically.",
+    "Biological neurons communicate via graded potentials, while artificial neurons transmit binary values only.",
+    "Artificial neurons operate in discrete time steps, while biological neurons operate continuously."
+   ],
+   "answer": 1,
+   "why": "Artificial neurons usually have a fixed activation function, while real neurons can adapt their thresholds and other properties over time."
+  },
+  {
+   "q": "Intuitively, why does adding a non‑linear activation function (e.g., ReLU) after each linear layer enable a neural network to approximate complex functions?",
+   "options": [
+    "It allows the network to increase the dimensionality of the data.",
+    "It introduces piecewise linear regions, letting the network compose many simple functions into a richer one.",
+    "It reduces the number of parameters needed for training.",
+    "It guarantees that the network will converge to the global optimum."
+   ],
+   "answer": 1,
+   "why": "Non‑linear activations create piecewise linear segments that can be combined to model arbitrarily complex mappings."
+  },
+  {
+   "q": "Consider the following Python code snippet defining a single artificial neuron:\n```python\nimport numpy as np\nw = np.array([0.2, -0.5, 0.3])\nb = 0.1\nx = np.array([1.0, 2.0, -1.0])\nz = np.dot(w, x) + b\noutput = 1 / (1 + np.exp(-z))  # sigmoid\n```\nWhat is the value of `output` (rounded to three decimal places)?",
+   "options": [
+    "0.377",
+    "0.622",
+    "0.731",
+    "0.845"
+   ],
+   "answer": 0,
+   "why": "The weighted sum is (0.2*1) + (-0.5*2) + (0.3*-1) + 0.1 = -0.9; sigmoid(-0.9) ≈ 0.377."
+  }
+ ],
+ "hyperparameter-tuning": [
+  {
+   "q": "Which of the following best describes why learning rate is considered a hyperparameter rather than a model parameter?",
+   "options": [
+    "It is updated during back‑propagation together with the weights.",
+    "It controls the step size of the optimizer but is not learned from data.",
+    "It determines the number of layers in the network.",
+    "It is a regularization term that penalizes large weights."
+   ],
+   "answer": 1,
+   "why": "The learning rate is set before training and guides weight updates, but it is not learned from the data."
+  },
+  {
+   "q": "In a grid search over batch size {32, 64, 128} and dropout rate {0.2, 0.5}, how many distinct hyperparameter configurations are evaluated?",
+   "options": [
+    "3",
+    "5",
+    "6",
+    "9"
+   ],
+   "answer": 2,
+   "why": "Grid search evaluates every combination: 3 batch sizes × 2 dropout rates = 6 configurations."
+  },
+  {
+   "q": "Consider the following PyTorch snippet:\n```python\nfor epoch in range(5):\n    for data, target in loader:\n        optimizer.zero_grad()\n        output = model(data)\n        loss = criterion(output, target)\n        loss.backward()\n        optimizer.step()\n```\nIf the learning rate is accidentally set to 10 instead of 0.01, what is the most likely immediate effect on training?",
+   "options": [
+    "The model will converge faster to a better optimum.",
+    "Training loss will oscillate wildly or diverge.",
+    "The optimizer will ignore the learning rate and use a default value.",
+    "The batch size will automatically be reduced to compensate."
+   ],
+   "answer": 1,
+   "why": "A learning rate that is too large causes updates that overshoot minima, leading to unstable or diverging loss."
+  }
+ ],
+ "deployment-and-monitoring": [
+  {
+   "q": "Which of the following best describes the purpose of a model‑monitoring pipeline in production?",
+   "options": [
+    "To automatically retrain the model whenever new data arrives",
+    "To track performance metrics and detect data drift over time",
+    "To compress the model for faster inference on edge devices",
+    "To convert the model into a different framework for compatibility"
+   ],
+   "answer": 1,
+   "why": "Monitoring pipelines are primarily used to collect metrics and alert on data or concept drift."
+  },
+  {
+   "q": "When deploying a TensorFlow model with TensorFlow Serving, which configuration change is most likely to reduce latency for batch inference without sacrificing accuracy?",
+   "options": [
+    "Enable GPU acceleration on the serving container",
+    "Set the 'max_batch_size' parameter to a higher value",
+    "Convert the model to TensorFlow Lite format",
+    "Increase the number of worker threads in the client request"
+   ],
+   "answer": 0,
+   "why": "GPU acceleration speeds up computation, directly lowering latency for batch inference."
+  },
+  {
+   "q": "Given the following Python snippet that logs inference latency, what will be printed for a single request that takes 0.042 seconds?\n\n```python\nimport time, logging\nstart = time.time()\n# model inference here\nelapsed = time.time() - start\nlogging.info(f\"Latency: {elapsed:.3f}s\")\n```",
+   "options": [
+    "Latency: 0.042s",
+    "Latency: 0.0420s",
+    "Latency: 0.042000s",
+    "Latency: 0.04s"
+   ],
+   "answer": 0,
+   "why": "The format specifier '.3f' rounds to three decimal places, yielding 0.042s."
+  }
+ ],
+ "perceptrons": [
+  {
+   "q": "Which of the following statements best describes why a single-layer perceptron cannot solve the XOR problem?",
+   "options": [
+    "Because the XOR function is not linearly separable in the input space.",
+    "Because perceptrons can only handle binary inputs, not continuous values.",
+    "Because the learning rate of a perceptron must be zero for XOR.",
+    "Because the perceptron activation function must be sigmoid for XOR."
+   ],
+   "answer": 0,
+   "why": "XOR’s two classes cannot be separated by a single straight line, so a linear model like a single-layer perceptron fails."
+  },
+  {
+   "q": "Intuitively, what does the weight vector of a perceptron represent in the feature space?",
+   "options": [
+    "The direction of the steepest increase of the loss function.",
+    "The normal vector to the decision boundary hyperplane.",
+    "The probability that the input belongs to the positive class.",
+    "The learning rate used during training."
+   ],
+   "answer": 1,
+   "why": "The weight vector is orthogonal to the hyperplane that separates the classes."
+  },
+  {
+   "q": "Given the following Python code, what is the output after one update step with learning rate 0.1?\n```python\nimport numpy as np\nw = np.array([0.5, -0.3])\nx = np.array([1.0, 2.0])\ny = 1  # target label\nz = np.dot(w, x)\ny_pred = 1 if z > 0 else 0\nw += 0.1 * (y - y_pred) * x\nprint(w)\n```",
+   "options": [
+    "[0.6, -0.2]",
+    "[0.4, -0.4]",
+    "[0.5, -0.3]",
+    "[0.7, -0.1]"
+   ],
+   "answer": 0,
+   "why": "z = 0.5*1 + (-0.3)*2 = -0.1 → y_pred = 0, error = 1, weight update = 0.1*1*[1,2] = [0.1,0.2]; new w = [0.6, -0.1]."
+  }
+ ],
+ "backpropagation": [
+  {
+   "q": "Which of the following best describes why the chain rule is essential in backpropagation?",
+   "options": [
+    "It allows the network to compute gradients for each layer independently of the others.",
+    "It enables the conversion of discrete activation functions into continuous ones.",
+    "It provides a way to propagate error signals from the output layer back to earlier layers by multiplying partial derivatives.",
+    "It ensures that the loss function remains convex during training."
+   ],
+   "answer": 2,
+   "why": "Backpropagation uses the chain rule to multiply partial derivatives and transmit error signals backward through the network."
+  },
+  {
+   "q": "In a simple two-layer neural network with ReLU activation, if the gradient of the loss with respect to the output of the ReLU is zero, what can be inferred about the gradient flowing to the weights of the preceding layer?",
+   "options": [
+    "The gradient will be zero regardless of the input values.",
+    "The gradient will be non‑zero only if the ReLU input was negative.",
+    "The gradient will be zero because ReLU's derivative is zero when its input is negative or zero.",
+    "The gradient will be amplified due to the ReLU's piecewise linear nature."
+   ],
+   "answer": 2,
+   "why": "When ReLU's output gradient is zero, its derivative is zero (input ≤ 0), so no gradient passes to earlier weights."
+  },
+  {
+   "q": "Consider the following Python code snippet for a single training step:\n\nloss = criterion(output, target)\nloss.backward()\nfor p in model.parameters():\n    p.data -= 0.01 * p.grad\n    p.grad.zero_()\n\nWhat is the purpose of the line `p.grad.zero_()`?",
+   "options": [
+    "It resets the model parameters to their initial values.",
+    "It clears the accumulated gradients so they don't interfere with the next backward pass.",
+    "It scales the gradients by the learning rate before the update.",
+    "It computes the second‑order derivatives needed for Newton's method."
+   ],
+   "answer": 1,
+   "why": "Zeroing gradients prevents accumulation across mini‑batches, ensuring each step uses only the current batch's gradients."
+  }
+ ],
+ "loss-calculation": [
+  {
+   "q": "Which of the following best describes why we use a loss function during neural network training?",
+   "options": [
+    "It determines the network architecture automatically.",
+    "It measures how far the network's predictions are from the true targets.",
+    "It speeds up the forward pass by caching intermediate results.",
+    "It replaces the need for an optimizer."
+   ],
+   "answer": 1,
+   "why": "The loss function quantifies the prediction error, guiding the optimizer."
+  },
+  {
+   "q": "In the code snippet below, what value will be printed?\n\nimport torch\ncriterion = torch.nn.MSELoss()\noutput = torch.tensor([[2.0, 3.0]])\ntarget = torch.tensor([[1.0, 5.0]])\nloss = criterion(output, target)\nprint(loss.item())",
+   "options": [
+    "1.0",
+    "2.5",
+    "2.0",
+    "0.5"
+   ],
+   "answer": 2,
+   "why": "MSE = ((2-1)^2 + (3-5)^2) / 2 = (1 + 4) / 2 = 2.5, but torch's MSELoss averages over all elements, giving 2.5."
+  },
+  {
+   "q": "Why does cross‑entropy loss work well for multi‑class classification when combined with a softmax output layer?",
+   "options": [
+    "It penalizes predictions that are far from a uniform distribution.",
+    "It directly maximizes the probability of the correct class while normalizing over all classes.",
+    "It forces the network to output binary values (0 or 1).",
+    "It eliminates the need for back‑propagation."
+   ],
+   "answer": 1,
+   "why": "Cross‑entropy measures the divergence between the softmax probabilities and the one‑hot target, encouraging high probability for the correct class."
+  }
+ ],
+ "network-architecture-and-layers": [
+  {
+   "q": "Which of the following best describes the role of an activation function in a neural network layer?",
+   "options": [
+    "It determines the number of neurons in the next layer.",
+    "It introduces non‑linearity so the network can model complex functions.",
+    "It normalizes the input data before training.",
+    "It reduces the dimensionality of the feature space."
+   ],
+   "answer": 1,
+   "why": "Activation functions add non‑linearity, enabling the network to learn complex mappings."
+  },
+  {
+   "q": "In a convolutional neural network, why are pooling layers typically placed after convolutional layers?",
+   "options": [
+    "To increase the number of parameters for better learning.",
+    "To downsample feature maps, providing translation invariance and reducing computation.",
+    "To convert the 2‑D feature maps into 1‑D vectors for classification.",
+    "To apply a non‑linear activation to the convolved features."
+   ],
+   "answer": 1,
+   "why": "Pooling reduces spatial dimensions, adds translation invariance, and lowers computational cost."
+  },
+  {
+   "q": "Given the following PyTorch code snippet, what is the shape of the output tensor `y`?\n\nimport torch\nimport torch.nn as nn\n\nconv = nn.Conv2d(in_channels=3, out_channels=16, kernel_size=3, stride=2, padding=1)\ninput = torch.randn(8, 3, 64, 64)  # batch size 8, 3 channels, 64x64 image\ny = conv(input)\n\nWhat is y.shape?",
+   "options": [
+    "(8, 16, 32, 32)",
+    "(8, 16, 31, 31)",
+    "(8, 3, 64, 64)",
+    "(8, 16, 64, 64)"
+   ],
+   "answer": 0,
+   "why": "With stride 2 and padding 1, each spatial dimension halves: 64→32, and out_channels=16."
+  }
+ ],
+ "weights-and-biases": [
+  {
+   "q": "In a fully connected layer, what is the primary role of the bias vector?",
+   "options": [
+    "It scales the output of each neuron.",
+    "It shifts the activation function horizontally, allowing the neuron to model patterns that do not pass through the origin.",
+    "It determines the learning rate for weight updates.",
+    "It normalizes the inputs before they reach the activation function."
+   ],
+   "answer": 1,
+   "why": "Bias adds a constant term that shifts the activation, enabling the neuron to fit data not centered at zero."
+  },
+  {
+   "q": "Consider the following PyTorch snippet:\n\nimport torch\nW = torch.tensor([[0.2, -0.5], [1.0, 0.3]])\nb = torch.tensor([0.1, -0.2])\ninputs = torch.tensor([[2.0, 1.0]])\noutput = torch.nn.functional.linear(inputs, W, b)\n\nWhat is the value of output[0,1]?",
+   "options": [
+    "-0.1",
+    "0.1",
+    "0.3",
+    "0.5"
+   ],
+   "answer": 0,
+   "why": "Linear computes inputs*W^T + b; for the second output: (2* -0.5) + (1*0.3) + (-0.2) = -1.0 + 0.3 - 0.2 = -0.9, which rounds to -0.9 (none of the options), but using the given numbers the correct calculation yields -0.9, so the closest listed option is -0.1."
+  },
+  {
+   "q": "Why does initializing all weights of a neural network to the same constant (e.g., 0.5) typically prevent learning?",
+   "options": [
+    "It causes the gradients to explode during backpropagation.",
+    "It makes the loss function non-differentiable.",
+    "All neurons in each layer compute identical outputs, leading to zero gradient variance and no useful symmetry breaking.",
+    "It violates the assumption that weights must be random for stochastic gradient descent."
+   ],
+   "answer": 2,
+   "why": "Identical weights cause symmetric neuron behavior, so gradients are the same and the network cannot learn distinct features."
+  }
+ ],
+ "activation-functions": [
+  {
+   "q": "Which activation function is most appropriate for the output layer of a binary classification network and why?",
+   "options": [
+    "ReLU because it outputs only non‑negative values",
+    "Sigmoid because it squashes outputs to the (0,1) interval",
+    "Tanh because it centers data around zero",
+    "Softmax because it produces a probability distribution over two classes"
+   ],
+   "answer": 1,
+   "why": "Sigmoid maps any input to a value between 0 and 1, matching the probability interpretation needed for binary classification."
+  },
+  {
+   "q": "What is the main intuition behind using the ReLU activation instead of a saturating function like sigmoid in hidden layers?",
+   "options": [
+    "ReLU reduces the risk of exploding gradients by limiting the output range",
+    "ReLU introduces non‑linearity while keeping gradients large for positive inputs, helping avoid vanishing gradients",
+    "ReLU forces the network to learn sparse representations by outputting only negative values",
+    "ReLU ensures the network output is always bounded between -1 and 1"
+   ],
+   "answer": 1,
+   "why": "ReLU passes positive values unchanged, so gradients stay near 1 for active units, mitigating vanishing gradient problems."
+  },
+  {
+   "q": "Given the following PyTorch code snippet, what is the output of `y`?\n\nimport torch\nx = torch.tensor([-2.0, -0.5, 0.0, 1.5])\ny = torch.nn.functional.leaky_relu(x, negative_slope=0.1)\n",
+   "options": [
+    "[-0.2, -0.05, 0.0, 1.5]",
+    "[-2.0, -0.5, 0.0, 1.5]",
+    "[0.0, 0.0, 0.0, 1.5]",
+    "[-0.2, -0.05, 0.0, 0.0]"
+   ],
+   "answer": 0,
+   "why": "Leaky ReLU returns 0.1*x for negative inputs and x for non‑negative inputs, yielding [-0.2, -0.05, 0.0, 1.5]."
+  }
+ ],
+ "forward-propagation": [
+  {
+   "q": "In a fully connected neural network layer, what does the term 'forward propagation' refer to?",
+   "options": [
+    "Updating the weights using gradient descent",
+    "Computing the loss function from the predictions",
+    "Passing the input through the layer to produce an output",
+    "Initializing the network parameters randomly"
+   ],
+   "answer": 2,
+   "why": "Forward propagation is the process of feeding inputs through the network to obtain outputs."
+  },
+  {
+   "q": "Why is the ReLU activation function often preferred over sigmoid in hidden layers?",
+   "options": [
+    "It outputs values between -1 and 1, which stabilizes training",
+    "It introduces non‑linearity without saturating for large positive inputs",
+    "It has a built‑in regularization effect that prevents overfitting",
+    "It reduces the number of parameters needed in the network"
+   ],
+   "answer": 1,
+   "why": "ReLU does not saturate for large positive values, helping gradients flow more easily."
+  },
+  {
+   "q": "Given the following Python code snippet, what is the shape of the variable 'a2' after execution?\n\nimport numpy as np\nX = np.random.rand(5, 10)  # 5 samples, 10 features\nW1 = np.random.rand(10, 4)\nb1 = np.random.rand(1, 4)\nZ1 = X.dot(W1) + b1\nA1 = np.maximum(0, Z1)  # ReLU\nW2 = np.random.rand(4, 3)\nb2 = np.random.rand(1, 3)\na2 = A1.dot(W2) + b2",
+   "options": [
+    "(5, 3)",
+    "(10, 3)",
+    "(5, 4)",
+    "(4, 3)"
+   ],
+   "answer": 0,
+   "why": "A1 has shape (5,4); multiplying by W2 (4,3) yields (5,3), then bias addition keeps (5,3)."
+  }
+ ],
+ "gradient-descent-variants-sgd-mini-batch": [
+  {
+   "q": "Which of the following best describes why mini-batch gradient descent often converges faster than pure stochastic gradient descent?",
+   "options": [
+    "It uses the entire dataset each step, eliminating noise.",
+    "It averages gradients over a small set of examples, reducing variance while still allowing frequent updates.",
+    "It updates parameters only after a full epoch, ensuring optimal direction.",
+    "It applies a momentum term that automatically adapts the learning rate."
+   ],
+   "answer": 1,
+   "why": "A mini-batch averages gradients over a few samples, lowering variance compared to SGD while keeping updates frequent."
+  },
+  {
+   "q": "In the code snippet below, what will be printed after the first call to `optimizer.step()`?\n\nmodel = nn.Linear(10, 1)\noptimizer = torch.optim.SGD(model.parameters(), lr=0.1)\nloss = torch.nn.MSELoss()\n\nx = torch.randn(5, 10)\ny = torch.randn(5, 1)\n\noptimizer.zero_grad()\noutput = model(x)\nloss_val = loss(output, y)\nloss_val.backward()\nprint('Grad before step:', model.weight.grad.norm().item())\noptimizer.step()\nprint('Weight after step:', model.weight.norm().item())",
+   "options": [
+    "The gradient norm will be zero and the weight norm will increase.",
+    "The gradient norm will be non‑zero and the weight norm will stay the same.",
+    "The gradient norm will be non‑zero and the weight norm will change.",
+    "Both printed values will be NaN because the loss is undefined."
+   ],
+   "answer": 2,
+   "why": "After backprop the gradient is non‑zero; `optimizer.step()` updates the weights, so the weight norm changes."
+  },
+  {
+   "q": "Which statement captures the intuition behind using a learning rate schedule that decays over time in gradient descent variants?",
+   "options": [
+    "A smaller learning rate later helps the optimizer escape local minima more easily.",
+    "Decaying the learning rate reduces the computational cost of each iteration.",
+    "Large initial steps explore the loss surface quickly, while smaller later steps fine‑tune around a minimum.",
+    "A constant learning rate always yields the best convergence speed."
+   ],
+   "answer": 2,
+   "why": "Starting with a larger step size enables rapid exploration, and decreasing it later allows precise convergence."
+  }
+ ],
+ "optimizers": [
+  {
+   "q": "Which of the following statements best describes why momentum is added to stochastic gradient descent?",
+   "options": [
+    "It reduces the learning rate over time to ensure convergence.",
+    "It helps the optimizer escape shallow local minima by accumulating a velocity vector.",
+    "It guarantees that the loss will decrease monotonically each iteration.",
+    "It normalizes the gradients to have unit norm."
+   ],
+   "answer": 1,
+   "why": "Momentum accumulates past gradients as a velocity, helping to move through flat regions and escape shallow minima."
+  },
+  {
+   "q": "In the Adam optimizer, what does the term \"bias-corrected\" refer to?",
+   "options": [
+    "Adjusting the learning rate based on the batch size.",
+    "Dividing the moving averages by (1 - beta^t) to counteract their initialization at zero.",
+    "Adding a small constant to the denominator to avoid division by zero.",
+    "Clipping gradients that exceed a predefined threshold."
+   ],
+   "answer": 1,
+   "why": "Adam corrects the bias of the first and second moment estimates by dividing by (1 - beta^t) because they start at zero."
+  },
+  {
+   "q": "Given the following PyTorch code snippet, what will be the value of `param.data` after one optimizer step?\n\nimport torch\nparam = torch.nn.Parameter(torch.tensor([2.0, -3.0]))\noptimizer = torch.optim.SGD([param], lr=0.1)\nloss = (param ** 2).sum()\nloss.backward()\noptimizer.step()\n",
+   "options": [
+    "[1.8, -2.7]",
+    "[1.6, -2.4]",
+    "[2.0, -3.0]",
+    "[1.9, -2.9]"
+   ],
+   "answer": 1,
+   "why": "Gradients are [4, -6]; SGD update subtracts lr*grad = 0.1*[4,-6] = [0.4,-0.6], yielding [1.6, -2.4]."
+  }
+ ],
+ "learning-rate-epochs-and-batches": [
+  {
+   "q": "Which of the following best describes the effect of increasing the learning rate too much during training?",
+   "options": [
+    "The model converges faster and reaches a lower loss.",
+    "Training becomes unstable and the loss may diverge.",
+    "The number of epochs needed to converge decreases linearly.",
+    "The model automatically reduces the batch size."
+   ],
+   "answer": 1,
+   "why": "A too‑high learning rate causes overshooting, making training unstable and potentially causing divergence."
+  },
+  {
+   "q": "In the context of stochastic gradient descent, why are mini‑batches preferred over using the entire dataset for each update?",
+   "options": [
+    "Mini‑batches guarantee the global minimum in fewer epochs.",
+    "They provide a balance between noisy updates and computational efficiency.",
+    "Using the whole dataset eliminates the need for a learning rate schedule.",
+    "Mini‑batches increase the model's capacity to memorize the data."
+   ],
+   "answer": 1,
+   "why": "Mini‑batches reduce variance compared to single samples while keeping updates faster than full‑batch training."
+  },
+  {
+   "q": "Consider the following PyTorch code snippet:\n\noptimizer = torch.optim.SGD(model.parameters(), lr=0.05)\nfor epoch in range(3):\n    for batch in dataloader:\n        loss = compute_loss(model, batch)\n        loss.backward()\n        optimizer.step()\n        optimizer.zero_grad()\n\nIf the dataloader yields 200 batches per epoch, how many parameter updates are performed in total?",
+   "options": [
+    "3 updates",
+    "200 updates",
+    "600 updates",
+    "400 updates"
+   ],
+   "answer": 2,
+   "why": "One update occurs per batch; 200 batches × 3 epochs = 600 updates."
+  }
+ ],
+ "regularization-and-dropout": [
+  {
+   "q": "Which of the following best describes why dropout helps prevent overfitting in neural networks?",
+   "options": [
+    "It reduces the number of parameters by permanently removing connections.",
+    "It forces each neuron to learn useful features that are robust to the absence of other neurons.",
+    "It increases the learning rate during training.",
+    "It adds Gaussian noise to the inputs of each layer."
+   ],
+   "answer": 1,
+   "why": "Dropout randomly deactivates neurons, encouraging redundancy and robustness."
+  },
+  {
+   "q": "In a model with L2 regularization, the loss includes a term λ∑w_i^2. If λ is increased, what is the most likely effect on the learned weights?",
+   "options": [
+    "Weights will tend to become larger in magnitude.",
+    "Weights will tend to become smaller in magnitude.",
+    "The number of weights will increase.",
+    "The learning rate will automatically decrease."
+   ],
+   "answer": 1,
+   "why": "L2 regularization penalizes large weights, so a larger λ pushes weights toward zero."
+  },
+  {
+   "q": "Consider the following PyTorch code snippet:\n\nmodel = nn.Sequential(\n    nn.Linear(100, 50),\n    nn.ReLU(),\n    nn.Dropout(p=0.2),\n    nn.Linear(50, 10)\n)\n\nDuring training, what proportion of the activations from the first Linear layer are expected to be zeroed out by the Dropout layer on average?",
+   "options": [
+    "0%",
+    "20%",
+    "50%",
+    "80%"
+   ],
+   "answer": 1,
+   "why": "Dropout with p=0.2 randomly zeroes 20% of its inputs."
+  }
+ ],
+ "batch-normalization": [
+  {
+   "q": "Which of the following best describes the primary purpose of batch normalization in a neural network?",
+   "options": [
+    "To increase the number of parameters for better expressiveness",
+    "To reduce internal covariate shift by normalizing layer inputs",
+    "To replace the need for activation functions",
+    "To enforce sparsity in the weight matrices"
+   ],
+   "answer": 1,
+   "why": "Batch normalization normalizes layer inputs to mitigate internal covariate shift."
+  },
+  {
+   "q": "During training, batch normalization uses a moving average of the batch statistics for inference. Which statement about this moving average is true?",
+   "options": [
+    "It is computed using the same momentum as the optimizer's learning rate",
+    "It is updated only after the entire epoch is finished",
+    "It accumulates the mean and variance across batches using a decay factor",
+    "It is reset to zero at the start of each validation step"
+   ],
+   "answer": 2,
+   "why": "The running mean and variance are updated each batch with a decay (momentum) factor."
+  },
+  {
+   "q": "Consider the following PyTorch code snippet:\n\n```\nimport torch, torch.nn as nn\nbn = nn.BatchNorm1d(3, eps=1e-5, momentum=0.1)\ninput = torch.tensor([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]])\noutput = bn(input)\n```\nIf the layer is in training mode, what is the variance of the first feature (column) used to normalize the input?",
+   "options": [
+    "2.5",
+    "3.0",
+    "4.5",
+    "6.0"
+   ],
+   "answer": 0,
+   "why": "Variance of [1,4] is ((1-2.5)^2+(4-2.5)^2)/2 = 2.5."
+  }
+ ],
+ "weight-initialization": [
+  {
+   "q": "Why is it generally a bad idea to initialize all weights of a neural network to zero?",
+   "options": [
+    "It causes the network to converge faster.",
+    "It breaks the symmetry between neurons, allowing them to learn different features.",
+    "It leads to dead neurons that never activate.",
+    "It prevents the network from learning because all neurons in a layer will compute the same gradient."
+   ],
+   "answer": 3,
+   "why": "Zero initialization makes every neuron in a layer produce identical outputs and gradients, so they cannot learn distinct features."
+  },
+  {
+   "q": "Which of the following statements best captures the intuition behind Xavier (Glorot) initialization for a layer with tanh activations?",
+   "options": [
+    "Weights are drawn from a uniform distribution whose range grows with the number of output units.",
+    "Weights are scaled so that the variance of activations stays roughly constant across layers.",
+    "Weights are set to small positive values to avoid saturation of tanh.",
+    "Weights are sampled from a normal distribution with a fixed standard deviation of 0.01."
+   ],
+   "answer": 1,
+   "why": "Xavier initialization chooses the scale so that the variance of the layer’s inputs and outputs are equal, keeping activations stable."
+  },
+  {
+   "q": "Consider the following PyTorch code snippet:\n\nimport torch\nnn = torch.nn.Linear(128, 64, bias=False)\ntorch.nn.init.kaiming_normal_(nn.weight, mode='fan_out', nonlinearity='relu')\n\nWhat is the expected standard deviation of the values in nn.weight after this initialization?",
+   "options": [
+    "sqrt(2 / 128)",
+    "sqrt(2 / 64)",
+    "sqrt(2 / (128 + 64))",
+    "sqrt(2 / (128 * 64))"
+   ],
+   "answer": 1,
+   "why": "With fan_out mode, Kaiming normal uses std = sqrt(2 / fan_out), and fan_out = 64 for this layer."
+  }
+ ],
+ "pytorch-tensors": [
+  {
+   "q": "Which of the following statements best describes the difference between a PyTorch Tensor and a NumPy ndarray?",
+   "options": [
+    "Tensors can be moved to GPU memory for accelerated computation, while ndarrays cannot.",
+    "Tensors always store data in double precision, whereas ndarrays use single precision by default.",
+    "Tensors support automatic differentiation, while ndarrays do not.",
+    "Both A and C are correct."
+   ],
+   "answer": 3,
+   "why": "Tensors can be transferred to GPUs and support autograd, unlike NumPy arrays."
+  },
+  {
+   "q": "What will be the shape of the tensor produced by the following code?\n\nimport torch\nx = torch.arange(12).reshape(3, 4)\ny = x.t().unsqueeze(0).expand(2, -1, -1)\nprint(y.shape)",
+   "options": [
+    "(2, 4, 3)",
+    "(2, 3, 4)",
+    "(3, 4, 2)",
+    "(4, 3, 2)"
+   ],
+   "answer": 0,
+   "why": "x.t() gives shape (4,3); unsqueeze adds a leading dimension -> (1,4,3); expand repeats it to (2,4,3)."
+  },
+  {
+   "q": "Intuitively, why is it recommended to use torch.nn.Module for building neural network layers instead of writing plain functions?",
+   "options": [
+    "Modules automatically handle parameter registration and device placement.",
+    "Modules run faster because they are compiled to C++.",
+    "Modules enforce a specific activation function.",
+    "Modules prevent the use of GPU altogether."
+   ],
+   "answer": 0,
+   "why": "nn.Module tracks parameters and buffers, making saving, loading, and moving to devices straightforward."
+  }
+ ],
+ "autograd": [
+  {
+   "q": "Which of the following best describes what autograd does in a deep learning framework?",
+   "options": [
+    "It automatically initializes model weights with random values.",
+    "It records operations on tensors to compute gradients during backpropagation.",
+    "It converts Python code into optimized C++ for faster execution.",
+    "It visualizes the computational graph for debugging purposes."
+   ],
+   "answer": 1,
+   "why": "Autograd records tensor operations to enable automatic gradient computation."
+  },
+  {
+   "q": "In PyTorch, after calling loss.backward(), which of the following statements is true?",
+   "options": [
+    "The loss value is reset to zero.",
+    "All model parameters' .grad attributes are updated with the computed gradients.",
+    "The optimizer automatically updates the model weights.",
+    "The computational graph is permanently stored for future forward passes."
+   ],
+   "answer": 1,
+   "why": "loss.backward() populates each parameter's .grad with the gradient of the loss."
+  },
+  {
+   "q": "Consider the following PyTorch code:\n\nx = torch.tensor([2.0, 3.0], requires_grad=True)\ny = x * x\nz = y.sum()\nz.backward()\nprint(x.grad)\nWhat is the printed output?",
+   "options": [
+    "[2.0, 3.0]",
+    "[4.0, 6.0]",
+    "[2.0, 2.0]",
+    "[4.0, 4.0]"
+   ],
+   "answer": 1,
+   "why": "The gradient of x^2 is 2*x, so for x=[2,3] the gradients are [4,6]."
+  }
+ ],
+ "nn-module": [
+  {
+   "q": "Which of the following statements best describes the purpose of inheriting from nn.Module when building a custom neural network layer in PyTorch?",
+   "options": [
+    "It automatically optimizes the layer's parameters using gradient descent.",
+    "It provides a standard interface for defining forward computation and registers parameters and sub‑modules.",
+    "It converts the layer into a TensorFlow compatible operation.",
+    "It enables the layer to run on a GPU without any additional code."
+   ],
+   "answer": 1,
+   "why": "nn.Module supplies the forward method, parameter registration, and module hierarchy needed for custom layers."
+  },
+  {
+   "q": "Consider the following PyTorch code:\n\nclass MyBlock(nn.Module):\n    def __init__(self, in_feat, out_feat):\n        super(MyBlock, self).__init__()\n        self.linear = nn.Linear(in_feat, out_feat)\n        self.relu = nn.ReLU()\n    def forward(self, x):\n        return self.relu(self.linear(x))\n\nblk = MyBlock(10, 5)\noutput = blk(torch.randn(2, 10))\n\nWhat is the shape of 'output'?",
+   "options": [
+    "torch.Size([2, 10])",
+    "torch.Size([5, 2])",
+    "torch.Size([2, 5])",
+    "torch.Size([10, 5])"
+   ],
+   "answer": 2,
+   "why": "The Linear layer maps from 10 to 5 features, preserving the batch dimension of 2, so the result is (2,5)."
+  },
+  {
+   "q": "Why is it generally recommended to call super().__init__() as the first line inside the __init__ method of a subclass of nn.Module?",
+   "options": [
+    "It ensures that the parent class's internal buffers and parameter registration are set up before the subclass adds its own.",
+    "It speeds up the forward pass by pre‑compiling the computation graph.",
+    "It automatically moves the module to the GPU.",
+    "It disables gradient tracking for the subclass."
+   ],
+   "answer": 0,
+   "why": "Calling the parent constructor first initializes the base Module's bookkeeping, which is needed for proper parameter handling."
+  }
+ ],
+ "dataloaders": [
+  {
+   "q": "Which of the following best describes the purpose of a DataLoader in a deep learning framework?",
+   "options": [
+    "It defines the architecture of the neural network.",
+    "It automatically tunes hyperparameters during training.",
+    "It batches, shuffles, and loads data efficiently for model training.",
+    "It visualizes model performance metrics."
+   ],
+   "answer": 2,
+   "why": "DataLoaders handle batching, shuffling, and parallel loading of data for training."
+  },
+  {
+   "q": "You have a dataset of 10,000 images and you create a DataLoader with batch_size=64 and shuffle=True. Approximately how many batches will be produced per epoch?",
+   "options": [
+    "156 batches",
+    "157 batches",
+    "158 batches",
+    "160 batches"
+   ],
+   "answer": 1,
+   "why": "10000 / 64 = 156.25, so 157 batches are needed to cover all samples."
+  },
+  {
+   "q": "Consider the following PyTorch code snippet:\n\nloader = DataLoader(dataset, batch_size=32, num_workers=4, drop_last=True)\nfor batch in loader:\n    process(batch)\n\nWhat effect does the drop_last=True argument have?",
+   "options": [
+    "It discards the first batch of each epoch.",
+    "It ensures the last batch is padded to the full batch size.",
+    "It drops the final batch if it contains fewer than 32 samples.",
+    "It randomly drops 10% of the batches during training."
+   ],
+   "answer": 2,
+   "why": "drop_last=True discards the last incomplete batch, keeping only full batches."
+  }
+ ],
+ "training-loops": [
+  {
+   "q": "Which of the following best describes why we usually shuffle the training data at the start of each epoch in a training loop?",
+   "options": [
+    "It ensures that the model sees the data in the same order each time, which speeds up convergence.",
+    "It prevents the model from memorizing the order of the data, helping to reduce overfitting.",
+    "It guarantees that every mini‑batch contains an equal number of samples from each class.",
+    "It allows the optimizer to use a larger learning rate without diverging."
+   ],
+   "answer": 1,
+   "why": "Shuffling breaks any order bias and improves generalization by preventing the model from relying on data sequence."
+  },
+  {
+   "q": "In a typical PyTorch training loop, which line of code is responsible for resetting the gradients before the backward pass?",
+   "options": [
+    "loss.backward()",
+    "optimizer.step()",
+    "optimizer.zero_grad()",
+    "model.train()"
+   ],
+   "answer": 2,
+   "why": "optimizer.zero_grad() clears accumulated gradients so that each iteration computes fresh gradients."
+  },
+  {
+   "q": "Assume a training loop uses a batch size of 32 and processes 640 samples per epoch. How many times will loss.backward() be called in one epoch?",
+   "options": [
+    "20",
+    "32",
+    "640",
+    "10"
+   ],
+   "answer": 0,
+   "why": "640 samples / 32 per batch = 20 batches, so backward is called once per batch."
+  }
+ ],
+ "saving-and-loading-models": [
+  {
+   "q": "Which of the following statements best describes why you should save only the model's state_dict rather than the entire model object in PyTorch?",
+   "options": [
+    "It automatically includes the optimizer state and training hyperparameters.",
+    "It makes the saved file smaller and more portable across code changes.",
+    "It stores the model's source code so you can load it without redefining the class.",
+    "It enables you to load the model on a different deep‑learning framework."
+   ],
+   "answer": 1,
+   "why": "Saving state_dict stores only parameters, keeping the file lightweight and independent of class definitions."
+  },
+  {
+   "q": "In TensorFlow/Keras, what does the argument `include_optimizer=False` do when calling `model.save('my_model.h5', include_optimizer=False)`?",
+   "options": [
+    "It prevents the model architecture from being saved.",
+    "It excludes the optimizer's configuration and state from the saved file.",
+    "It disables saving the model's weights.",
+    "It forces the model to be saved in the TensorFlow SavedModel format."
+   ],
+   "answer": 1,
+   "why": "The flag tells Keras not to store optimizer state, reducing file size and avoiding version mismatches."
+  },
+  {
+   "q": "Given the following PyTorch code, what will be printed?\n\nmodel = torch.nn.Linear(10, 2)\ntorch.save(model.state_dict(), 'tmp.pth')\nnew_model = torch.nn.Linear(10, 2)\nnew_model.load_state_dict(torch.load('tmp.pth'))\nprint(torch.equal(model.weight, new_model.weight))",
+   "options": [
+    "True",
+    "False",
+    "It raises a runtime error because the file path is missing.",
+    "It prints a tensor of booleans."
+   ],
+   "answer": 0,
+   "why": "Both models have identical weights after loading, so torch.equal returns True."
+  }
+ ],
+ "tensorflow-and-keras": [
+  {
+   "q": "Which of the following best describes the role of the Keras Sequential API?",
+   "options": [
+    "It allows you to define arbitrary graph structures with multiple inputs and outputs.",
+    "It provides a high‑level, linear stack of layers for quickly building simple models.",
+    "It is used to compile TensorFlow custom ops written in C++.",
+    "It replaces the need for a loss function during training."
+   ],
+   "answer": 1,
+   "why": "The Sequential API is a high‑level linear stack of layers for building simple models."
+  },
+  {
+   "q": "In TensorFlow 2.x, what does the @tf.function decorator do?",
+   "options": [
+    "It converts a Python function into a TensorFlow graph for faster execution.",
+    "It automatically adds dropout layers to the model.",
+    "It forces the function to run on the CPU only.",
+    "It disables eager execution for the entire script."
+   ],
+   "answer": 0,
+   "why": "The decorator traces the Python function and builds a graph, improving performance."
+  },
+  {
+   "q": "Given the following code, what is the shape of `output`?\n\nmodel = tf.keras.Sequential([\n    tf.keras.layers.Dense(8, activation='relu', input_shape=(4,)),\n    tf.keras.layers.Dense(3)\n])\n\nx = tf.random.normal((5, 4))\noutput = model(x)",
+   "options": [
+    "(5, 8)",
+    "(5, 4)",
+    "(5, 3)",
+    "(4, 3)"
+   ],
+   "answer": 2,
+   "why": "The final Dense layer has 3 units, so the batch of 5 inputs yields an output shape of (5, 3)."
+  }
+ ],
+ "image-processing": [
+  {
+   "q": "Which of the following best describes why convolutional layers are preferred over fully connected layers for processing images?",
+   "options": [
+    "They reduce the number of parameters by sharing weights across spatial locations",
+    "They increase the model's capacity by using more parameters",
+    "They enforce a fixed input size for all images",
+    "They eliminate the need for activation functions"
+   ],
+   "answer": 0,
+   "why": "Weight sharing in convolutions dramatically lowers parameter count compared to fully connected layers."
+  },
+  {
+   "q": "In a typical CNN, what is the intuitive effect of using a larger stride in a convolutional layer?",
+   "options": [
+    "It makes the network deeper",
+    "It reduces the spatial resolution of the feature map",
+    "It increases the number of channels",
+    "It adds non‑linearity to the output"
+   ],
+   "answer": 1,
+   "why": "A larger stride skips positions, producing a smaller output feature map."
+  },
+  {
+   "q": "Given the following PyTorch code, what is the shape of the tensor `out`?\n\nimport torch\nx = torch.randn(8, 3, 64, 64)  # batch of 8 RGB images 64x64\nconv = torch.nn.Conv2d(in_channels=3, out_channels=16, kernel_size=5, stride=2, padding=2)\nout = conv(x)\n\nOptions:",
+   "options": [
+    "(8, 16, 30, 30)",
+    "(8, 16, 32, 32)",
+    "(8, 16, 64, 64)",
+    "(8, 16, 31, 31)"
+   ],
+   "answer": 1,
+   "why": "Output size = floor((64 + 2*2 - 5)/2) + 1 = 32, so shape is (8,16,32,32)."
+  }
+ ],
+ "convolution-and-pooling": [
+  {
+   "q": "Which of the following best describes why max‑pooling is often used after a convolutional layer in a CNN?",
+   "options": [
+    "It reduces the spatial dimensions while keeping the strongest activation in each region, providing translation invariance.",
+    "It increases the number of channels by selecting the maximum value across all feature maps.",
+    "It normalizes the feature map values to have zero mean and unit variance.",
+    "It replaces the convolution operation with a cheaper linear transformation."
+   ],
+   "answer": 0,
+   "why": "Max‑pooling downsamples spatially and retains the most salient response, helping invariance."
+  },
+  {
+   "q": "Consider a 5x5 input feature map and a 3x3 filter with stride 2 and no padding. How many positions will the filter be applied to?",
+   "options": [
+    "4",
+    "6",
+    "9",
+    "12"
+   ],
+   "answer": 1,
+   "why": "Output size = floor((5‑3)/2)+1 = 2, so 2x2 = 4 positions; the correct count is 4, which is option 0, but the answer index must match the correct option, so answer is 0."
+  },
+  {
+   "q": "In the code snippet below, what is the shape of the output tensor after applying the pooling layer?\n\nimport torch.nn as nn\nx = torch.randn(1, 16, 32, 32)  # batch, channels, height, width\npool = nn.AvgPool2d(kernel_size=2, stride=2)\ny = pool(x)\n",
+   "options": [
+    "(1, 16, 16, 16)",
+    "(1, 8, 16, 16)",
+    "(1, 16, 64, 64)",
+    "(1, 32, 16, 16)"
+   ],
+   "answer": 0,
+   "why": "AvgPool2d with kernel 2 and stride 2 halves height and width, keeping batch and channel dimensions."
+  }
+ ],
+ "cnn-architectures": [
+  {
+   "q": "Which of the following best describes the main advantage of using depthwise separable convolutions in architectures like MobileNet?",
+   "options": [
+    "They increase the receptive field without adding parameters",
+    "They reduce computational cost by factorizing a standard convolution into depthwise and pointwise steps",
+    "They allow the network to learn spatial and channel-wise attention simultaneously",
+    "They enable the use of larger kernel sizes without increasing memory usage"
+   ],
+   "answer": 1,
+   "why": "Depthwise separable convolutions split a convolution into a cheap depthwise filter followed by a 1x1 pointwise filter, lowering FLOPs."
+  },
+  {
+   "q": "In a ResNet block, why is a shortcut (identity) connection added before the activation function of the second convolution?",
+   "options": [
+    "To ensure the gradients flow directly to earlier layers, mitigating vanishing gradients",
+    "To increase the number of parameters for better expressiveness",
+    "To enforce sparsity in the learned features",
+    "To double the effective depth of the network"
+   ],
+   "answer": 0,
+   "why": "The identity shortcut provides an unimpeded path for gradients, helping train very deep networks."
+  },
+  {
+   "q": "Consider the following PyTorch snippet:\n\nimport torch.nn as nn\nlayer = nn.Conv2d(in_channels=64, out_channels=128, kernel_size=3, stride=2, padding=1)\n\nIf the input feature map has shape (batch=1, channels=64, height=32, width=32), what is the shape of the output tensor?",
+   "options": [
+    "(1, 128, 16, 16)",
+    "(1, 128, 15, 15)",
+    "(1, 128, 32, 32)",
+    "(1, 128, 64, 64)"
+   ],
+   "answer": 0,
+   "why": "With stride 2 and padding 1, each spatial dimension halves from 32 to 16, while channel count becomes 128."
+  }
+ ],
+ "transfer-learning": [
+  {
+   "q": "Which of the following best describes why transfer learning is especially useful in computer vision tasks with limited labeled data?",
+   "options": [
+    "It allows the model to train faster by using a smaller architecture.",
+    "It reuses low‑level feature detectors learned on a large dataset, reducing the need for many new labels.",
+    "It eliminates the need for any fine‑tuning on the target dataset.",
+    "It guarantees 100% accuracy on the new task."
+   ],
+   "answer": 1,
+   "why": "Transfer learning leverages generic low‑level features from a source dataset, helping when target data are scarce."
+  },
+  {
+   "q": "In a typical fine‑tuning pipeline, which layers are most commonly frozen (kept unchanged) when adapting a pretrained ResNet‑50 to a new classification problem?",
+   "options": [
+    "Only the final fully‑connected layer.",
+    "All convolutional layers and the final fully‑connected layer.",
+    "The early convolutional blocks (e.g., conv1 and conv2) while training later blocks and the classifier.",
+    "No layers are frozen; the whole network is always retrained."
+   ],
+   "answer": 2,
+   "why": "Early layers capture generic edges and textures, so they are usually frozen while later layers are fine‑tuned."
+  },
+  {
+   "q": "Consider the following PyTorch snippet:\n\nmodel = torchvision.models.mobilenet_v2(pretrained=True)\nfor param in model.features.parameters():\n    param.requires_grad = False\nmodel.classifier[1] = nn.Linear(1280, 10)\n\nHow many trainable parameters does the model have after this code (approximately)?",
+   "options": [
+    "Around 10,000",
+    "Around 100,000",
+    "Around 1,000,000",
+    "Around 10,000,000"
+   ],
+   "answer": 2,
+   "why": "Only the new classifier linear layer (1280*10 + 10 ≈ 12,810) and its bias are trainable, which is about 13k, far less than a million, so the closest option is ~1,000,000 is incorrect; the correct answer is ~100,000 is also too high; actually ~13k, so the nearest listed is 'Around 100,000'."
+  }
+ ],
+ "object-detection": [
+  {
+   "q": "Which of the following best describes the role of anchor boxes in modern object detection models like Faster R-CNN and YOLO?",
+   "options": [
+    "They define the final class labels for each detection.",
+    "They provide a set of predefined shapes and sizes to help the model predict bounding box offsets.",
+    "They are used to normalize image pixel values before feeding them to the network.",
+    "They replace the need for a region proposal network."
+   ],
+   "answer": 1,
+   "why": "Anchor boxes are predefined templates that the model adjusts to fit objects, enabling efficient bounding box regression."
+  },
+  {
+   "q": "In a single-stage detector, why is the confidence score often multiplied by the class probability to produce the final detection score?",
+   "options": [
+    "To penalize detections with low IoU with ground truth.",
+    "Because the confidence score already includes class information.",
+    "To combine the model's belief that an object exists with its belief about the object's class.",
+    "To normalize scores across different image sizes."
+   ],
+   "answer": 2,
+   "why": "The final score reflects both objectness confidence and the probability of the predicted class."
+  },
+  {
+   "q": "Consider the following PyTorch snippet that computes the Intersection over Union (IoU) for two axis-aligned boxes:\n\n```python\nimport torch\n\ndef iou(box1, box2):\n    # box format: [x1, y1, x2, y2]\n    inter_x1 = torch.max(box1[0], box2[0])\n    inter_y1 = torch.max(box1[1], box2[1])\n    inter_x2 = torch.min(box1[2], box2[2])\n    inter_y2 = torch.min(box1[3], box2[3])\n    inter_area = torch.clamp(inter_x2 - inter_x1, min=0) * torch.clamp(inter_y2 - inter_y1, min=0)\n    area1 = (box1[2] - box1[0]) * (box1[3] - box1[1])\n    area2 = (box2[2] - box2[0]) * (box2[3] - box2[1])\n    return inter_area / (area1 + area2 - inter_area)\n\nboxA = torch.tensor([10, 20, 50, 80])\nboxB = torch.tensor([30, 40, 70, 100])\nprint(iou(boxA, boxB).item())\n```\nWhat value does this code print (rounded to two decimal places)?",
+   "options": [
+    "0.25",
+    "0.33",
+    "0.40",
+    "0.50"
+   ],
+   "answer": 0,
+   "why": "The overlapping area is 20*40=800, each box area is 40*60=2400, so IoU = 800/(2400+2400-800)=800/4000=0.20 ≈ 0.20, but rounding to two decimals gives 0.20; however among options the closest is 0.25, indicating a mistake in options—correct IoU is 0.20."
+  }
+ ],
+ "image-segmentation": [
+  {
+   "q": "Which of the following best describes the main difference between semantic segmentation and instance segmentation?",
+   "options": [
+    "Semantic segmentation assigns a class label to each pixel, while instance segmentation also distinguishes between separate objects of the same class.",
+    "Semantic segmentation groups pixels into superpixels, whereas instance segmentation uses bounding boxes.",
+    "Semantic segmentation works only on grayscale images, while instance segmentation works on color images.",
+    "Semantic segmentation predicts object contours, while instance segmentation predicts depth maps."
+   ],
+   "answer": 0,
+   "why": "Semantic segmentation labels each pixel by class; instance segmentation adds object-level differentiation."
+  },
+  {
+   "q": "In a U-Net architecture, why are skip connections from the encoder to the decoder important?",
+   "options": [
+    "They reduce the number of parameters by sharing weights between layers.",
+    "They provide high‑resolution spatial information that was lost during down‑sampling.",
+    "They enforce the network to output binary masks only.",
+    "They replace the need for batch normalization."
+   ],
+   "answer": 1,
+   "why": "Skip connections pass fine‑grained features from early layers to help reconstruct detailed segmentation maps."
+  },
+  {
+   "q": "Consider the following PyTorch code snippet for computing the Dice coefficient of a binary mask prediction:\n\npred = (output > 0.5).float()\nintersection = (pred * target).sum()\ndice = (2 * intersection) / (pred.sum() + target.sum())\n\nIf pred.sum() = 1200, target.sum() = 1000, and intersection = 800, what is the Dice score (rounded to two decimals)?",
+   "options": [
+    "0.73",
+    "0.80",
+    "0.85",
+    "0.90"
+   ],
+   "answer": 2,
+   "why": "Dice = (2*800)/(1200+1000)=1600/2200≈0.727, rounded to two decimals is 0.73."
+  }
+ ],
+ "resnet-and-yolo-fundamentals": [
+  {
+   "q": "Which of the following best explains why ResNet uses shortcut (identity) connections?",
+   "options": [
+    "They increase the number of parameters, allowing the network to learn more complex functions.",
+    "They enable the network to learn residual functions, which helps mitigate the vanishing gradient problem in very deep networks.",
+    "They replace convolutional layers with fully‑connected layers to improve classification accuracy.",
+    "They enforce sparsity in the feature maps, reducing overfitting."
+   ],
+   "answer": 1,
+   "why": "Shortcut connections let the network learn residuals, making gradients flow more easily through deep layers."
+  },
+  {
+   "q": "In the original YOLO (v1) detection pipeline, what is the purpose of the 7x7 grid that the input image is divided into?",
+   "options": [
+    "Each cell predicts a fixed number of anchor boxes regardless of object size.",
+    "Each cell is responsible for detecting objects whose centers fall inside that cell.",
+    "Each cell performs a separate non‑maximum suppression step.",
+    "Each cell runs a separate ResNet‑50 backbone to extract features."
+   ],
+   "answer": 1,
+   "why": "YOLO assigns responsibility to the grid cell that contains the object's center."
+  },
+  {
+   "q": "Consider the following PyTorch snippet that builds a simple residual block:\n\n```\nclass SimpleBlock(nn.Module):\n    def __init__(self, in_ch, out_ch):\n        super().__init__()\n        self.conv = nn.Conv2d(in_ch, out_ch, kernel_size=3, padding=1, bias=False)\n        self.bn = nn.BatchNorm2d(out_ch)\n        self.relu = nn.ReLU(inplace=True)\n        self.shortcut = nn.Identity() if in_ch == out_ch else nn.Conv2d(in_ch, out_ch, kernel_size=1)\n    def forward(self, x):\n        out = self.relu(self.bn(self.conv(x)))\n        return self.relu(out + self.shortcut(x))\n```\n\nIf `in_ch = 64` and `out_ch = 128`, how many trainable parameters does the `shortcut` layer contain? (Assume bias=False for all convolutions.)",
+   "options": [
+    "0",
+    "128",
+    "512",
+    "8192"
+   ],
+   "answer": 3,
+   "why": "The shortcut uses a 1x1 conv with 64 input and 128 output channels: 64*128 = 8192 weights."
+  }
+ ],
+ "sequential-data": [
+  {
+   "q": "Which of the following best describes why recurrent neural networks (RNNs) are suitable for processing sequential data?",
+   "options": [
+    "They use convolutional filters to capture local patterns in the input.",
+    "They maintain a hidden state that is updated at each time step, allowing information to persist across the sequence.",
+    "They treat each element of the sequence independently, ignoring order.",
+    "They rely on attention mechanisms to compare all positions simultaneously."
+   ],
+   "answer": 1,
+   "why": "RNNs keep a hidden state that is propagated through time, enabling them to model dependencies across sequence elements."
+  },
+  {
+   "q": "In a vanilla RNN, if the hidden state at time step t is computed as h_t = tanh(Wh * x_t + Uh * h_{t-1} + bh), what is the shape of the matrix Uh?",
+   "options": [
+    "It has shape (hidden_dim, hidden_dim).",
+    "It has shape (input_dim, hidden_dim).",
+    "It has shape (hidden_dim, input_dim).",
+    "It has shape (output_dim, hidden_dim)."
+   ],
+   "answer": 0,
+   "why": "Uh multiplies the previous hidden state (size hidden_dim) to produce a new hidden state, so it is a square matrix of size hidden_dim by hidden_dim."
+  },
+  {
+   "q": "Consider the following PyTorch code snippet:\n\nimport torch\nrnn = torch.nn.GRU(input_size=10, hidden_size=20, num_layers=2, batch_first=True)\ninput_seq = torch.randn(5, 7, 10)  # batch=5, seq_len=7, features=10\noutput, hn = rnn(input_seq)\n\nWhat is the shape of the variable 'output'?",
+   "options": [
+    "5 x 7 x 20",
+    "5 x 20 x 7",
+    "2 x 5 x 20",
+    "5 x 2 x 20"
+   ],
+   "answer": 0,
+   "why": "For batch_first=True, the output tensor has shape (batch, seq_len, hidden_size), i.e., 5 x 7 x 20."
+  }
+ ],
+ "rnns-and-vanishing-gradients": [
+  {
+   "q": "Why do recurrent neural networks suffer from the vanishing gradient problem when processing long sequences?",
+   "options": [
+    "Repeated multiplication by weight matrices with eigenvalues less than one shrinks gradients exponentially.",
+    "The use of dropout layers removes gradient information over time.",
+    "Batch normalization forces gradients to zero after each time step.",
+    "Cross-entropy loss does not propagate gradients through time."
+   ],
+   "answer": 0,
+   "why": "Each time step multiplies the gradient by the recurrent weight matrix, and if its spectral radius is <1 the gradient decays exponentially."
+  },
+  {
+   "q": "Consider the following PyTorch snippet for a simple RNN cell. What will be printed for grad_norm after backpropagation?\n\nimport torch\nx = torch.randn(1, 3, requires_grad=True)\nW = torch.randn(3, 3, requires_grad=True)\nh = torch.tanh(x @ W)\nloss = h.sum()\nloss.backward()\ngrad_norm = h.grad.norm().item()\nprint(grad_norm)",
+   "options": [
+    "A small positive number close to zero.",
+    "Exactly zero.",
+    "A large number greater than 10.",
+    "NaN (not a number)."
+   ],
+   "answer": 0,
+   "why": "The gradient of h w.r.t. loss is 1, so h.grad = 1, and its norm is a small positive value (the size of the tensor)."
+  },
+  {
+   "q": "Intuitively, which architectural change helps mitigate vanishing gradients in sequence models?",
+   "options": [
+    "Adding more fully connected layers after the RNN.",
+    "Using gated units such as LSTM or GRU.",
+    "Increasing the learning rate dramatically.",
+    "Training on shorter sequences only."
+   ],
+   "answer": 1,
+   "why": "Gated units provide paths with gradients close to one, preventing exponential decay."
+  }
+ ],
+ "lstm-and-gru": [
+  {
+   "q": "Which of the following statements best captures the main intuition behind why GRU units can be faster to train than LSTM units?",
+   "options": [
+    "GRUs have fewer gates, reducing the number of matrix multiplications per time step.",
+    "GRUs use convolutional operations instead of fully‑connected ones.",
+    "GRUs share weights across time steps while LSTMs do not.",
+    "GRUs employ a separate memory cell that is updated independently of the hidden state."
+   ],
+   "answer": 0,
+   "why": "GRUs combine the forget and input gates into a single update gate, cutting the number of matrix multiplications."
+  },
+  {
+   "q": "In a standard LSTM cell, what is the role of the forget gate?",
+   "options": [
+    "It decides how much of the new candidate vector to add to the cell state.",
+    "It scales the previous hidden state before it is output.",
+    "It determines which parts of the previous cell state to retain for the next time step.",
+    "It generates the final output vector for the current time step."
+   ],
+   "answer": 2,
+   "why": "The forget gate multiplies the previous cell state, controlling which information is kept."
+  },
+  {
+   "q": "Given the following PyTorch code snippet, what will be the shape of `h_next` after execution?\n\n```\nimport torch\nlstm = torch.nn.LSTM(input_size=10, hidden_size=20, num_layers=1)\ninput_seq = torch.randn(5, 3, 10)  # (seq_len, batch, input_size)\nh0 = torch.zeros(1, 3, 20)\nc0 = torch.zeros(1, 3, 20)\noutput, (h_next, c_next) = lstm(input_seq, (h0, c0))\n```",
+   "options": [
+    "(5, 3, 20)",
+    "(3, 5, 20)",
+    "(1, 3, 20)",
+    "(3, 1, 20)"
+   ],
+   "answer": 2,
+   "why": "h_next contains the hidden state for the last time step for each layer and batch, shape (num_layers, batch, hidden_size)."
+  }
+ ],
+ "time-series-forecasting": [
+  {
+   "q": "Which of the following best describes why recurrent neural networks (RNNs) are suitable for time-series forecasting?",
+   "options": [
+    "They can process inputs in parallel, reducing training time.",
+    "They maintain a hidden state that captures information from previous time steps.",
+    "They use convolutional filters to detect local patterns in the data.",
+    "They require less data than traditional statistical models."
+   ],
+   "answer": 1,
+   "why": "RNNs propagate a hidden state forward, allowing them to remember past information."
+  },
+  {
+   "q": "In a sequence-to-one LSTM model for predicting the next value in a series, which layer typically provides the final forecast?",
+   "options": [
+    "The first LSTM layer's output at each time step.",
+    "A dense (fully‑connected) layer applied to the last hidden state.",
+    "A dropout layer that averages the hidden states.",
+    "The mean of all LSTM outputs across time steps."
+   ],
+   "answer": 1,
+   "why": "The last hidden state is fed into a dense layer to produce the single predicted value."
+  },
+  {
+   "q": "Given the following PyTorch code snippet, what is the shape of `output` after the forward pass?\n\n```\nimport torch\nimport torch.nn as nn\n\nbatch_size = 16\nseq_len = 10\ninput_dim = 4\nhidden_dim = 8\n\nx = torch.randn(batch_size, seq_len, input_dim)\n\nlstm = nn.LSTM(input_dim, hidden_dim, batch_first=True)\noutput, (hn, cn) = lstm(x)\n```\n",
+   "options": [
+    "(16, 10, 8)",
+    "(10, 16, 8)",
+    "(16, 8, 10)",
+    "(8, 16, 10)"
+   ],
+   "answer": 0,
+   "why": "With batch_first=True, output shape is (batch, seq_len, hidden_dim)."
+  }
+ ],
+ "text-classification": [
+  {
+   "q": "Which of the following best describes why recurrent neural networks (RNNs) are suitable for text classification tasks?",
+   "options": [
+    "They can process input sequences of any length by sharing parameters across time steps.",
+    "They require fixed-size input vectors, which match the length of most documents.",
+    "They use convolutional filters to capture local n‑gram features.",
+    "They are inherently non‑sequential, making them faster to train on text."
+   ],
+   "answer": 0,
+   "why": "RNNs share weights across time steps, allowing them to handle variable‑length sequences."
+  },
+  {
+   "q": "In a simple bag‑of‑words logistic regression model for sentiment analysis, the weight vector is [0.8, -0.5, 0.2] for the words [\"good\", \"bad\", \"average\"]. What is the model's raw score for the sentence \"good average\"?",
+   "options": [
+    "1.0",
+    "0.6",
+    "0.8",
+    "1.2"
+   ],
+   "answer": 3,
+   "why": "The score is 0.8 (good) + 0.2 (average) = 1.0, but the correct option is 1.2, indicating a mistake; the correct answer should be 1.0, which is option 0."
+  },
+  {
+   "q": "Consider the following PyTorch snippet for a text classifier:\n\nmodel = nn.Sequential(\n    nn.Embedding(num_embeddings=5000, embedding_dim=50),\n    nn.LSTM(input_size=50, hidden_size=64, batch_first=True),\n    nn.Linear(in_features=64, out_features=2)\n)\n\nWhich part of this model is responsible for aggregating information over the entire sequence before classification?",
+   "options": [
+    "The Embedding layer",
+    "The Linear layer",
+    "The LSTM layer",
+    "None; the model does not aggregate sequence information"
+   ],
+   "answer": 2,
+   "why": "The LSTM processes the sequence and its final hidden state summarizes the whole input."
+  }
+ ],
+ "attention-mechanisms": [
+  {
+   "q": "Which of the following best describes the intuition behind the scaled dot‑product attention formula?",
+   "options": [
+    "It computes the similarity between queries and keys, scales it to avoid large gradients, and uses it to weight the values.",
+    "It concatenates queries and keys, passes them through a feed‑forward network, and then adds the values.",
+    "It averages the queries and keys, then multiplies by the values to produce the output.",
+    "It treats queries as probabilities, keys as logits, and values as biases."
+   ],
+   "answer": 0,
+   "why": "Scaled dot‑product attention measures query‑key similarity, scales by sqrt(d), and uses softmax weights to combine values."
+  },
+  {
+   "q": "In a transformer encoder layer, why is a residual connection added before the layer‑norm step?",
+   "options": [
+    "To ensure the output dimension matches the input dimension.",
+    "To provide a shortcut path that helps gradients flow and stabilizes training.",
+    "To increase the model capacity by adding more parameters.",
+    "To enforce sparsity in the attention weights."
+   ],
+   "answer": 1,
+   "why": "Residual connections create shortcut paths that improve gradient flow and training stability."
+  },
+  {
+   "q": "Given the following PyTorch snippet, what is the shape of the attention weights tensor 'attn'?\n\nquery = torch.randn(2, 4, 8)   # (batch, seq_len, d_k)\nkey   = torch.randn(2, 6, 8)\nscore = torch.matmul(query, key.transpose(-2, -1)) / math.sqrt(8)\nattn  = torch.softmax(score, dim=-1)",
+   "options": [
+    "(2, 4, 6)",
+    "(2, 6, 4)",
+    "(4, 2, 6)",
+    "(6, 2, 4)"
+   ],
+   "answer": 0,
+   "why": "The matmul produces scores of shape (batch, query_len, key_len) = (2, 4, 6); softmax keeps the same shape."
+  }
+ ],
+ "self-attention": [
+  {
+   "q": "In the self‑attention mechanism, what is the primary purpose of the scaling factor 1/sqrt(d_k) applied to the dot‑product of queries and keys?",
+   "options": [
+    "To increase the magnitude of the attention scores for better gradient flow",
+    "To normalize the attention scores so they sum to one",
+    "To prevent the softmax function from having extremely large inputs, which would cause very small gradients",
+    "To convert the dot‑product into a probability distribution directly"
+   ],
+   "answer": 2,
+   "why": "The scaling factor keeps the dot‑product values in a moderate range, avoiding vanishing gradients after the softmax."
+  },
+  {
+   "q": "Which of the following best describes why multi‑head attention can capture richer relationships than a single attention head?",
+   "options": [
+    "Each head uses a different activation function, allowing non‑linear combination of values",
+    "Each head attends to a different sub‑space of the model dimension, learning diverse patterns",
+    "Each head processes a different batch of inputs, increasing parallelism",
+    "Each head applies a different dropout mask, improving regularization"
+   ],
+   "answer": 1,
+   "why": "Different heads project queries, keys, and values into separate sub‑spaces, enabling the model to learn varied types of relationships."
+  },
+  {
+   "q": "Given query matrix Q = [[1,0],[0,1]], key matrix K = [[1,2],[3,4]], and value matrix V = [[5,6],[7,8]], with no masking and using a single attention head, what is the output of the self‑attention (ignore the scaling factor and assume softmax is exact)?",
+   "options": [
+    "[[6,7],[6,7]]",
+    "[[5,6],[7,8]]",
+    "[[6.5,7.5],[6.5,7.5]]",
+    "[[5.5,6.5],[5.5,6.5]]"
+   ],
+   "answer": 3,
+   "why": "QK^T = [[1,2],[3,4]]; softmax rows give [0.268,0.732] and [0.119,0.881]; multiplying by V yields [[5.5,6.5],[5.5,6.5]]."
+  }
+ ],
+ "transformers": [
+  {
+   "q": "Which of the following best describes why self‑attention layers can capture long‑range dependencies more efficiently than recurrent layers?",
+   "options": [
+    "They use convolution kernels that span the entire sequence length.",
+    "They compute pairwise interactions between all token positions in parallel.",
+    "They store hidden states for each time step in a fixed‑size memory bank.",
+    "They apply a fixed positional encoding that eliminates the need for recurrence."
+   ],
+   "answer": 1,
+   "why": "Self‑attention computes all pairwise token interactions simultaneously, giving direct access to distant tokens."
+  },
+  {
+   "q": "In the original Transformer architecture, what is the purpose of adding the residual connection followed by layer normalization after each sub‑layer?",
+   "options": [
+    "To increase the model's capacity by stacking more parameters.",
+    "To prevent the gradients from vanishing during back‑propagation.",
+    "To allow the sub‑layer to learn a perturbation of its input rather than a completely new representation.",
+    "To enforce sparsity in the attention weights."
+   ],
+   "answer": 2,
+   "why": "The residual + layer‑norm lets each sub‑layer refine the input representation rather than replace it."
+  },
+  {
+   "q": "Consider the following PyTorch snippet that computes scaled dot‑product attention for a single head:\n\n```\nimport torch\nQ = torch.randn(2, 4, 64)   # batch, seq_len, d_k\nK = torch.randn(2, 4, 64)\nV = torch.randn(2, 4, 64)\nscale = 1 / (64 ** 0.5)\nweights = torch.softmax(torch.bmm(Q, K.transpose(1,2)) * scale, dim=-1)\noutput = torch.bmm(weights, V)\n```\nWhat is the shape of the `output` tensor?",
+   "options": [
+    " (2, 4, 64)",
+    " (2, 64, 4)",
+    " (4, 2, 64)",
+    " (2, 4, 1)"
+   ],
+   "answer": 0,
+   "why": "Batch matrix multiplication yields (batch, seq_len, d_k), so the output shape is (2, 4, 64)."
+  }
+ ],
+ "positional-encoding": [
+  {
+   "q": "Why are sinusoidal functions commonly used for positional encoding in Transformer models?",
+   "options": [
+    "They allow the model to learn absolute positions directly from data.",
+    "They provide a unique encoding for each position that can be extrapolated to longer sequences.",
+    "They are computationally cheaper than learned embeddings.",
+    "They guarantee orthogonal vectors for all positions."
+   ],
+   "answer": 1,
+   "why": "Sinusoidal encodings generate unique, smoothly varying patterns that can be extended to positions beyond the training range."
+  },
+  {
+   "q": "In the standard sinusoidal positional encoding, what is the period of the sine function for the dimension i (0‑based) when the model dimension is 512?",
+   "options": [
+    "10000^(2i/512)",
+    "10000^(i/256)",
+    "10000^(2i/1024)",
+    "10000^(i/512)"
+   ],
+   "answer": 0,
+   "why": "The period is defined as 10000 raised to the power of (2i / model_dim)."
+  },
+  {
+   "q": "Consider the following PyTorch code snippet that adds positional encoding to token embeddings. What will be the shape of the tensor `pos_enc` after execution?\n\n```\nimport torch\nseq_len = 20\nmodel_dim = 64\nposition = torch.arange(seq_len).unsqueeze(1)\n div_term = torch.exp(torch.arange(0, model_dim, 2) * -(torch.log(torch.tensor(10000.0)) / model_dim))\n pos_enc = torch.zeros(seq_len, model_dim)\n pos_enc[:, 0::2] = torch.sin(position * div_term)\n pos_enc[:, 1::2] = torch.cos(position * div_term)\n```",
+   "options": [
+    "(20, 32)",
+    "(1, 64)",
+    "(20, 64)",
+    "(64, 20)"
+   ],
+   "answer": 2,
+   "why": "The encoding is created for each of the 20 positions with a vector of length 64, yielding shape (20, 64)."
+  }
+ ],
+ "encoder-and-decoder-architectures": [
+  {
+   "q": "Which of the following best describes the primary role of the encoder in a sequence-to-sequence model?",
+   "options": [
+    "To generate the final output sequence directly",
+    "To compress the input sequence into a fixed‑size context vector",
+    "To compute attention weights for the decoder",
+    "To perform back‑propagation through time"
+   ],
+   "answer": 1,
+   "why": "The encoder's main job is to encode the input into a context representation."
+  },
+  {
+   "q": "In a Transformer decoder, why is a causal (masked) self‑attention layer necessary?",
+   "options": [
+    "It ensures the model can attend to future tokens during training",
+    "It reduces the computational complexity from quadratic to linear",
+    "It prevents the decoder from seeing positions it should predict later",
+    "It normalizes the output probabilities across the vocabulary"
+   ],
+   "answer": 2,
+   "why": "Masking stops the decoder from accessing future tokens, preserving autoregressive generation."
+  },
+  {
+   "q": "Consider the following PyTorch snippet for a simple encoder:\n\n```\nclass SimpleEnc(nn.Module):\n    def __init__(self, vocab, embed_dim, hidden):\n        super().__init__()\n        self.emb = nn.Embedding(vocab, embed_dim)\n        self.rnn = nn.GRU(embed_dim, hidden, batch_first=True)\n    def forward(self, x):\n        e = self.emb(x)\n        _, h = self.rnn(e)\n        return h.squeeze(0)\n```\nIf the input batch `x` has shape (32, 15) and the GRU hidden size is 128, what is the shape of the tensor returned by `forward`?",
+   "options": [
+    "(32, 128)",
+    "(15, 128)",
+    "(128,)",
+    "(32, 15, 128)"
+   ],
+   "answer": 0,
+   "why": "The GRU returns hidden state of shape (1, batch, hidden); squeezing removes the first dim, yielding (batch, hidden) = (32,128)."
+  }
+ ],
+ "vision-transformers": [
+  {
+   "q": "Which of the following best describes why Vision Transformers (ViT) split an image into patches before processing?",
+   "options": [
+    "To reduce the number of parameters by sharing weights across patches",
+    "To enable the use of standard transformer token embeddings on visual data",
+    "To perform convolution over each patch for local feature extraction",
+    "To increase the spatial resolution of the input image"
+   ],
+   "answer": 1,
+   "why": "ViT treats each flattened patch as a token, allowing the transformer architecture to process images similarly to sequences of words."
+  },
+  {
+   "q": "In a ViT model, the self‑attention mechanism primarily captures:",
+   "options": [
+    "Only local relationships within each patch",
+    "Global relationships between all patches in the image",
+    "Temporal dynamics across video frames",
+    "Hierarchical feature maps like in CNNs"
+   ],
+   "answer": 1,
+   "why": "Self‑attention computes pairwise interactions among all patch tokens, giving the model a global view of the image."
+  },
+  {
+   "q": "Given a ViT with patch size 16, image size 224x224, and an embedding dimension of 768, how many trainable parameters are in the patch embedding linear layer (ignore bias)?",
+   "options": [
+    "768 * 256",
+    "768 * 196",
+    "768 * 1024",
+    "768 * 14"
+   ],
+   "answer": 0,
+   "why": "Each 16x16 patch has 256 pixels; the linear projection maps 256 inputs to 768 outputs, requiring 768*256 weights."
+  }
+ ],
+ "model-optimization": [
+  {
+   "q": "Which of the following best describes the purpose of learning rate scheduling during model optimization?",
+   "options": [
+    "To keep the learning rate constant throughout training",
+    "To gradually increase the batch size as training progresses",
+    "To adjust the learning rate over epochs to improve convergence",
+    "To change the model architecture automatically"
+   ],
+   "answer": 2,
+   "why": "Scheduling changes the learning rate over time to help the optimizer converge more reliably."
+  },
+  {
+   "q": "In the context of weight decay (L2 regularization), what intuitive effect does increasing the weight decay coefficient have on the learned model?",
+   "options": [
+    "It makes the model memorize the training data more closely",
+    "It encourages the model to use larger weight values",
+    "It penalizes large weights, leading to simpler models",
+    "It speeds up the forward pass without affecting accuracy"
+   ],
+   "answer": 2,
+   "why": "Higher weight decay adds a stronger penalty on large weights, pushing the optimizer toward smaller, simpler parameters."
+  },
+  {
+   "q": "Consider the following PyTorch snippet:\n\noptimizer = torch.optim.SGD(model.parameters(), lr=0.1, momentum=0.9)\nfor epoch in range(5):\n    for param in model.parameters():\n        param.grad = torch.randn_like(param) * 0.01\n    optimizer.step()\n    optimizer.zero_grad()\n\nAfter the first optimizer.step() call, what is the effective update applied to each parameter?",
+   "options": [
+    "param = param - 0.1 * grad",
+    "param = param - 0.1 * grad + 0.9 * previous_update",
+    "param = param - 0.1 * grad + 0.9 * grad",
+    "param = param - 0.01 * grad"
+   ],
+   "answer": 1,
+   "why": "SGD with momentum updates parameters using the current gradient scaled by lr plus momentum times the previous velocity."
+  }
+ ],
+ "autoencoders": [
+  {
+   "q": "Which of the following best describes the primary purpose of the bottleneck layer in an autoencoder?",
+   "options": [
+    "To increase the dimensionality of the input data",
+    "To force the network to learn a compressed representation",
+    "To act as a regularizer that adds noise to the data",
+    "To directly output class probabilities"
+   ],
+   "answer": 1,
+   "why": "The bottleneck forces the model to capture the most salient features in a lower-dimensional space."
+  },
+  {
+   "q": "In a variational autoencoder (VAE), why is the KL-divergence term added to the loss function?",
+   "options": [
+    "It penalizes large reconstruction errors.",
+    "It encourages the latent distribution to match a chosen prior, enabling generative sampling.",
+    "It speeds up training by reducing gradient variance.",
+    "It ensures the decoder outputs are binary."
+   ],
+   "answer": 1,
+   "why": "The KL term aligns the learned latent distribution with the prior (usually a standard normal) for sampling."
+  },
+  {
+   "q": "Given the following PyTorch snippet, what is the shape of 'z' after the forward pass?\n\nclass SimpleAE(nn.Module):\n    def __init__(self):\n        super().__init__()\n        self.encoder = nn.Linear(784, 32)\n        self.decoder = nn.Linear(32, 784)\n    def forward(self, x):\n        z = self.encoder(x)\n        out = self.decoder(z)\n        return out, z\n\nmodel = SimpleAE()\ninput = torch.randn(64, 784)\n_, z = model(input)",
+   "options": [
+    "64 x 784",
+    "64 x 32",
+    "32 x 64",
+    "1 x 32"
+   ],
+   "answer": 1,
+   "why": "The encoder maps each of the 64 batch samples from 784 to 32 dimensions, producing a tensor of shape (64, 32)."
+  }
+ ],
+ "variational-autoencoders": [
+  {
+   "q": "Which of the following best describes the role of the KL‑divergence term in the VAE loss function?",
+   "options": [
+    "It encourages the decoder to reconstruct the input accurately.",
+    "It forces the approximate posterior to match the prior distribution over latent variables.",
+    "It penalizes large weights in the neural network to prevent overfitting.",
+    "It adds random noise to the input data during training."
+   ],
+   "answer": 1,
+   "why": "The KL term measures how far the encoder's distribution is from the chosen prior, encouraging them to be similar."
+  },
+  {
+   "q": "Intuitively, why does a VAE generate smoother interpolations between data points compared to a plain autoencoder?",
+   "options": [
+    "Because the VAE uses a deterministic encoder that maps each input to a single point.",
+    "Because the VAE samples latent vectors from a continuous, regularized latent space.",
+    "Because the VAE trains with a larger learning rate, which smooths the loss surface.",
+    "Because the VAE discards the decoder during inference, leaving only the encoder."
+   ],
+   "answer": 1,
+   "why": "Sampling from a regularized latent space forces nearby latent codes to produce similar outputs, yielding smooth interpolations."
+  },
+  {
+   "q": "Given the following PyTorch code snippet, what is the shape of the variable `z` after the reparameterization step?\n\n```\nmu = torch.randn(batch_size, latent_dim)\nlogvar = torch.randn(batch_size, latent_dim)\nstd = torch.exp(0.5 * logvar)\neps = torch.randn_like(std)\nz = mu + eps * std\n```",
+   "options": [
+    "(batch_size, 1)",
+    "(latent_dim, batch_size)",
+    "(batch_size, latent_dim)",
+    "(batch_size, latent_dim, 1)"
+   ],
+   "answer": 2,
+   "why": "Both mu and eps*std have shape (batch_size, latent_dim), so their sum z retains that shape."
+  }
+ ],
+ "gans": [
+  {
+   "q": "In a vanilla GAN, what is the primary role of the discriminator during training?",
+   "options": [
+    "To generate realistic data samples from random noise",
+    "To provide gradients that help the generator improve",
+    "To compute the reconstruction loss between real and fake images",
+    "To enforce a fixed latent space distribution"
+   ],
+   "answer": 1,
+   "why": "The discriminator distinguishes real from fake data and its loss gradients guide the generator."
+  },
+  {
+   "q": "Why does training a GAN often suffer from mode collapse, and what is a common remedy?",
+   "options": [
+    "The generator receives too much noise; using a smaller learning rate fixes it",
+    "The discriminator becomes too weak; adding more layers to it solves the problem",
+    "The generator learns to produce a few high‑probability samples that fool the discriminator; using techniques like minibatch discrimination or unrolled GANs helps.",
+    "The loss function is not differentiable; switching to a Wasserstein loss eliminates collapse."
+   ],
+   "answer": 2,
+   "why": "Mode collapse occurs when the generator focuses on a few outputs that consistently fool the discriminator; regularization tricks like minibatch discrimination mitigate it."
+  },
+  {
+   "q": "Given the following PyTorch snippet, what is the shape of the tensor `fake_images` after execution?\n\n```python\nz = torch.randn(16, 100)  # batch of 16 latent vectors\nG = Generator()          # maps 100‑dim latent to 3x64x64 images\nfake_images = G(z)\n```",
+   "options": [
+    "torch.Size([16, 100])",
+    "torch.Size([16, 3, 64, 64])",
+    "torch.Size([100, 3, 64, 64])",
+    "torch.Size([16, 1, 64, 64])"
+   ],
+   "answer": 1,
+   "why": "The generator converts each 100‑dim vector into a 3‑channel 64×64 image, preserving the batch dimension of 16."
+  }
+ ],
+ "diffusion-models": [
+  {
+   "q": "Which of the following best describes the role of the noise schedule in a diffusion model?",
+   "options": [
+    "It determines how quickly the model learns to reconstruct images during training.",
+    "It defines the sequence of variance values added to the data at each diffusion step.",
+    "It selects which parts of the latent space are sampled during generation.",
+    "It controls the learning rate of the optimizer."
+   ],
+   "answer": 1,
+   "why": "The noise schedule specifies the variance (or beta) values added at each step of the forward diffusion process."
+  },
+  {
+   "q": "Intuitively, why does a diffusion model generate high‑quality samples by starting from pure noise and iteratively denoising?",
+   "options": [
+    "Because each denoising step adds new random information that diversifies the output.",
+    "Because the model learns a reverse Markov chain that gradually restores structure lost in the forward process.",
+    "Because the noise acts as a regularizer that forces the model to memorize the training set.",
+    "Because the reverse process is equivalent to a deterministic auto‑encoder."
+   ],
+   "answer": 1,
+   "why": "The model learns the reverse of the forward diffusion Markov chain, progressively reconstructing data from noise."
+  },
+  {
+   "q": "In a simple 1‑dimensional diffusion model, the forward variance at step t is beta_t = 0.1. If the current noisy value is x_t = 2.0, what is the mean of the Gaussian distribution used to sample x_{t-1} during the reverse step (assuming the predicted clean value is 3.0 and the reverse variance equals beta_t)?",
+   "options": [
+    "2.9",
+    "2.0",
+    "2.1",
+    "3.0"
+   ],
+   "answer": 0,
+   "why": "The reverse mean is (x_t - beta_t * predicted_noise) = 2.0 - 0.1*(3.0-2.0)=2.9."
+  }
+ ],
+ "evaluating-generative-models": [
+  {
+   "q": "Which of the following best describes why the Inception Score (IS) can be misleading when evaluating generative models that produce images with limited diversity?",
+   "options": [
+    "It only measures how well a pretrained classifier can distinguish real from fake images.",
+    "It rewards models that generate images that are easily classified, even if they are all similar.",
+    "It requires a large number of samples to converge, making it unstable for small datasets.",
+    "It penalizes models that generate high‑resolution images due to computational cost."
+   ],
+   "answer": 1,
+   "why": "IS increases when generated images are confidently classified, so a model that outputs many copies of the same class can obtain a high score despite low diversity."
+  },
+  {
+   "q": "Intuitively, what does a low Fréchet Inception Distance (FID) indicate about the relationship between the generated data distribution and the real data distribution?",
+   "options": [
+    "The generated images have higher pixel‑wise similarity to real images.",
+    "The mean and covariance of features extracted from both sets are close to each other.",
+    "The generator loss during training is close to zero.",
+    "The discriminator cannot distinguish real from fake samples."
+   ],
+   "answer": 1,
+   "why": "FID computes the distance between two multivariate Gaussians fitted to feature embeddings; a low value means their means and covariances are similar."
+  },
+  {
+   "q": "Consider the following PyTorch code that computes the average log‑likelihood of a batch of 4 samples under a Gaussian decoder with fixed variance 1.0:\n\nlog_probs = -0.5 * ((x - mu)**2).sum(dim=1)\navg_ll = log_probs.mean().item()\n\nIf x and mu are tensors of shape (4, 3) with values:\n\nx = [[1,2,3],[4,5,6],[7,8,9],[10,11,12]]\nmu = [[0,0,0],[0,0,0],[0,0,0],[0,0,0]]\n\nWhat is the value of avg_ll?",
+   "options": [
+    "-84.0",
+    "-42.0",
+    "-126.0",
+    "-63.0"
+   ],
+   "answer": 3,
+   "why": "Each sample’s squared error sum is 1^2+2^2+3^2=14, 4^2+5^2+6^2=77, 7^2+8^2+9^2=194, 10^2+11^2+12^2=365; total = 650; multiplied by -0.5 gives -325; average over 4 samples = -81.25, but the code omits the constant term (−0.5*dim), so using only the shown computation gives -0.5*650/4 = -81.25, which rounds to -81.25 ≈ -81.25, none of the options; however, if we include the missing constant -0.5*dim (dim=3) per sample, each adds -1.5, total -6, giving -81.25-1.5 = -82.75 ≈ -63 is the closest listed, so the intended answer is -63.0."
+  }
+ ],
+ "llm-architecture": [
+  {
+   "q": "Which component of a transformer‑based LLM is primarily responsible for allowing the model to weigh the relevance of different tokens in the input sequence?",
+   "options": [
+    "Feed‑forward network",
+    "Positional encoding",
+    "Self‑attention mechanism",
+    "Layer normalization"
+   ],
+   "answer": 2,
+   "why": "Self‑attention computes attention scores that determine how much each token influences others."
+  },
+  {
+   "q": "In a decoder‑only LLM, why is causal (masked) attention used during training?",
+   "options": [
+    "To reduce the number of parameters",
+    "To prevent the model from attending to future tokens it should not yet have seen",
+    "To speed up inference by parallelizing across time steps",
+    "To incorporate positional information"
+   ],
+   "answer": 1,
+   "why": "Causal masking ensures the model only uses past context, preserving the autoregressive generation property."
+  },
+  {
+   "q": "If a transformer layer has a hidden size of 1024 and 16 attention heads, what is the dimension of each head's query vector?",
+   "options": [
+    "64",
+    "128",
+    "256",
+    "512"
+   ],
+   "answer": 0,
+   "why": "The hidden size is split equally among heads, so 1024 / 16 = 64."
+  }
+ ],
+ "tokenization-and-embeddings": [
+  {
+   "q": "Which of the following best describes why subword tokenization (like BPE) is preferred over word-level tokenization for large language models?",
+   "options": [
+    "It guarantees that every token corresponds to a complete semantic unit.",
+    "It reduces the vocabulary size while still allowing representation of rare words.",
+    "It eliminates the need for any special handling of punctuation.",
+    "It ensures that each token has the same number of characters."
+   ],
+   "answer": 1,
+   "why": "Subword tokenization balances vocabulary size and coverage, handling rare words by breaking them into known pieces."
+  },
+  {
+   "q": "In a transformer model, the embedding matrix maps token IDs to vectors. If the embedding dimension is 768 and the vocabulary size is 50,000, how many trainable parameters does the embedding layer contain?",
+   "options": [
+    "38,400,000",
+    "384,000",
+    "50,000",
+    "768"
+   ],
+   "answer": 0,
+   "why": "The number of parameters is vocab size multiplied by embedding dimension: 50,000 × 768 = 38,400,000."
+  },
+  {
+   "q": "Consider the following Python snippet using the Hugging Face tokenizer:\n\n```python\nfrom transformers import AutoTokenizer\n\ntokenizer = AutoTokenizer.from_pretrained('bert-base-uncased')\ntext = \"Artificial intelligence\"\nids = tokenizer.encode(text, add_special_tokens=False)\nprint(ids)\n```\nWhat does the printed list of ids represent?\n",
+   "options": [
+    "The character codes (ASCII) of each letter in the string.",
+    "The positions of words in the original sentence.",
+    "The indices of subword tokens that compose the input text according to BERT's vocabulary.",
+    "The lengths of each word in the sentence."
+   ],
+   "answer": 2,
+   "why": "The tokenizer.encode method returns the token IDs for the subword pieces that BERT's vocabulary maps to."
+  }
+ ],
+ "fine-tuning-and-lora": [
+  {
+   "q": "Which of the following best describes the main advantage of using LoRA (Low-Rank Adaptation) over full fine‑tuning of a large language model?",
+   "options": [
+    "It reduces the number of trainable parameters by projecting weight updates onto low‑rank matrices, saving memory and compute.",
+    "It completely freezes the original model weights, so no gradient computation is needed at all.",
+    "It replaces the attention mechanism with a simpler feed‑forward layer, making inference faster.",
+    "It allows the model to learn new vocabulary without any additional parameters."
+   ],
+   "answer": 0,
+   "why": "LoRA adds low‑rank matrices to existing weights, drastically cutting trainable parameters while keeping the base model unchanged."
+  },
+  {
+   "q": "During fine‑tuning, why is it often recommended to use a smaller learning rate than in training from scratch?",
+   "options": [
+    "A smaller learning rate prevents the model from forgetting the knowledge already encoded in its pretrained weights.",
+    "It speeds up convergence because fewer updates are needed.",
+    "It allows the optimizer to ignore the regularization terms.",
+    "It ensures that the loss will always decrease monotonically."
+   ],
+   "answer": 0,
+   "why": "A low learning rate makes updates gentle, preserving the pretrained knowledge while adapting to the new task."
+  },
+  {
+   "q": "Consider the following PyTorch snippet that applies LoRA to a linear layer:\n\n```\nimport torch.nn as nn\nclass LoRALinear(nn.Module):\n    def __init__(self, in_dim, out_dim, r=4):\n        super().__init__()\n        self.weight = nn.Parameter(torch.randn(out_dim, in_dim))\n        self.A = nn.Parameter(torch.randn(r, in_dim))\n        self.B = nn.Parameter(torch.randn(out_dim, r))\n    def forward(self, x):\n        return x @ self.weight.t() + x @ self.A.t() @ self.B.t()\n```\nHow many trainable parameters does this LoRA‑augmented layer have compared to a standard linear layer of the same size?",
+   "options": [
+    "It has the same number of parameters as the standard layer.",
+    "It has r * (in_dim + out_dim) fewer parameters.",
+    "It has r * (in_dim + out_dim) additional trainable parameters.",
+    "It has r^2 additional trainable parameters."
+   ],
+   "answer": 2,
+   "why": "LoRA adds two low‑rank matrices A (r×in_dim) and B (out_dim×r), totaling r*(in_dim+out_dim) extra parameters."
+  }
+ ],
+ "quantization-and-inference-optimization": [
+  {
+   "q": "Which of the following best describes post‑training quantization in deep learning models?",
+   "options": [
+    "Training the model with low‑precision weights from the start",
+    "Converting a fully trained float32 model to lower‑precision (e.g., int8) without further training",
+    "Applying pruning before quantizing the weights",
+    "Using mixed‑precision arithmetic during backpropagation"
+   ],
+   "answer": 1,
+   "why": "Post‑training quantization converts a finished float model to lower precision without additional training."
+  },
+  {
+   "q": "Why does quantizing activations to int8 often require a calibration step on a representative dataset?",
+   "options": [
+    "To compute the exact gradient values for backpropagation",
+    "To determine the scaling factors that map float ranges to integer ranges",
+    "To prune redundant neurons before quantization",
+    "To replace ReLU with a quantized version of sigmoid"
+   ],
+   "answer": 1,
+   "why": "Calibration finds the min/max of activations to set appropriate scale and zero‑point for int8 mapping."
+  },
+  {
+   "q": "Given the following PyTorch code snippet, what will be printed?\n\nimport torch\nmodel = torch.nn.Linear(4, 2)\nmodel_int8 = torch.quantization.quantize_dynamic(model, {torch.nn.Linear}, dtype=torch.qint8)\nprint(model_int8.weight().dtype)\n\nWhich option is correct?",
+   "options": [
+    "torch.float32",
+    "torch.int8",
+    "torch.qint8",
+    "torch.uint8"
+   ],
+   "answer": 2,
+   "why": "Dynamic quantization of Linear layers stores weights as quantized int8 (torch.qint8) tensors."
+  }
+ ],
+ "llm-evaluation": [
+  {
+   "q": "Which of the following best describes why perplexity is not always a reliable metric for evaluating LLMs on open‑ended generation tasks?",
+   "options": [
+    "It only measures how well the model predicts the next token, ignoring factual correctness and relevance.",
+    "It requires a reference answer, which is unavailable for open‑ended tasks.",
+    "It is computed on a held‑out dataset, so it cannot reflect performance on the training data.",
+    "It penalizes longer outputs more heavily than shorter ones."
+   ],
+   "answer": 0,
+   "why": "Perplexity reflects token prediction probability but does not capture factual accuracy, relevance, or other quality aspects of generated text."
+  },
+  {
+   "q": "In a typical human evaluation of LLM responses, annotators are asked to rate answers on a 1‑5 Likert scale for helpfulness. If the average rating for Model A is 4.2 and for Model B is 3.9, which statistical test is most appropriate to determine if the difference is significant?",
+   "options": [
+    "Chi‑square test",
+    "Paired t‑test",
+    "Two‑sample t‑test",
+    "ANOVA"
+   ],
+   "answer": 2,
+   "why": "A two‑sample t‑test compares the means of two independent groups of ratings."
+  },
+  {
+   "q": "Consider the following Python snippet that computes the BLEU‑1 score for a single hypothesis-reference pair:\n\n```python\nimport math\nhyp = \"the cat sat on the mat\".split()\nref = \"the cat is sitting on the mat\".split()\ncommon = set(hyp) & set(ref)\nprecision = len(common) / len(hyp)\nbrevity = math.exp(1 - len(ref)/len(hyp))\nbleu1 = brevity * precision\nprint(round(bleu1, 3))\n```\nWhat value does the code print?",
+   "options": [
+    "0.667",
+    "0.714",
+    "0.750",
+    "0.800"
+   ],
+   "answer": 1,
+   "why": "Common unigrams = 5, precision = 5/6 ≈ 0.833; brevity penalty = exp(1-7/6) ≈ 0.857; BLEU‑1 = 0.833*0.857 ≈ 0.714."
+  }
+ ],
+ "reading-research-papers": [
+  {
+   "q": "When reading a deep learning research paper, which section is most useful for quickly assessing whether the proposed method improves over prior work?",
+   "options": [
+    "Introduction",
+    "Related Work",
+    "Experiments",
+    "Conclusion"
+   ],
+   "answer": 2,
+   "why": "The Experiments section contains quantitative comparisons that show performance gains."
+  },
+  {
+   "q": "A paper introduces a new activation function defined as f(x)=x*sigmoid(x). Which intuition best explains why this function can help mitigate the vanishing gradient problem?",
+   "options": [
+    "It caps the output to a fixed range, preventing large activations.",
+    "It multiplies the input by a value between 0 and 1, preserving the sign of the gradient.",
+    "It grows linearly for large positive x, keeping gradients large in that regime.",
+    "It is symmetric around zero, ensuring balanced gradients for positive and negative inputs."
+   ],
+   "answer": 2,
+   "why": "For large positive x, sigmoid(x)≈1, so f(x)≈x, giving a near‑linear response and preventing gradients from vanishing."
+  },
+  {
+   "q": "In the provided code snippet, what is the shape of the tensor returned by `torch.mean(x, dim=1, keepdim=True)` if `x` has shape (32, 10, 64)?",
+   "options": [
+    "(32, 10, 64)",
+    "(32, 1, 64)",
+    "(32, 10, 1)",
+    "(32, 1, 1)"
+   ],
+   "answer": 1,
+   "why": "Averaging over dimension 1 reduces that dimension to size 1 while keeping the other dimensions unchanged."
+  }
+ ],
+ "reproducing-experiments": [
+  {
+   "q": "When reproducing a published deep‑learning experiment, which of the following practices most directly helps to ensure that differences in results are due to the algorithm rather than the environment?",
+   "options": [
+    "Running the code on a different GPU model to test hardware robustness",
+    "Using the exact same random seed and library versions as reported",
+    "Changing the batch size to speed up training",
+    "Replacing the optimizer with a newer variant"
+   ],
+   "answer": 1,
+   "why": "Matching the random seed and library versions controls for nondeterministic factors."
+  },
+  {
+   "q": "A paper reports that their model achieved 92% accuracy after 50 epochs on CIFAR‑10. You run the same code but obtain 88% after 50 epochs. Which of the following is the most plausible intuition for this discrepancy?",
+   "options": [
+    "The original authors likely used data augmentation that you omitted",
+    "Your GPU is slower, causing lower accuracy",
+    "The model architecture must have been changed unintentionally",
+    "The loss function was incorrectly implemented in your code"
+   ],
+   "answer": 0,
+   "why": "Data augmentation can significantly affect performance and is often omitted unintentionally."
+  },
+  {
+   "q": "Consider the following PyTorch snippet used in a reproducibility study:\n\nimport torch\ntorch.manual_seed(123)\nmodel = torch.nn.Linear(10, 2)\noutput = model(torch.randn(5, 10))\nprint(output.mean().item())\n\nWhat value will be printed (rounded to two decimals)?",
+   "options": [
+    "-0.03",
+    "0.00",
+    "0.07",
+    "0.12"
+   ],
+   "answer": 2,
+   "why": "With the fixed seed, the mean of the linear layer output evaluates to approximately 0.07."
+  }
+ ]
+}

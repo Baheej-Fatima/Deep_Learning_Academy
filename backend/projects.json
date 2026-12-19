@@ -1,0 +1,630 @@
+[
+ {
+  "id": "p0",
+  "level": 0,
+  "title": "Data Explorer: Analyze a Real Dataset",
+  "difficulty": "Easy",
+  "problem": "Load a real tabular dataset, clean it, explore it and explain what the data says.",
+  "use_case": "Every ML job starts with understanding the data. Analysts at banks, hospitals and shops do exactly this before building any model.",
+  "requirements": [
+   "Load the data with pandas and print its shape, types and missing values",
+   "Fix missing values and explain your choice",
+   "Make at least 4 meaningful plots with labeled axes",
+   "Write 3 insights you found, each backed by a number or plot",
+   "Keep the code in clean, runnable order"
+  ],
+  "dataset": "Titanic: seaborn.load_dataset('titanic') (or any small CSV from Kaggle)",
+  "milestones": [
+   "Load and inspect",
+   "Clean the data",
+   "Explore with groupby and statistics",
+   "Visualize",
+   "Write the insights"
+  ],
+  "rubric": [
+   [
+    "Data loading and inspection",
+    15
+   ],
+   [
+    "Data cleaning",
+    20
+   ],
+   [
+    "Visualizations",
+    25
+   ],
+   [
+    "Insights and conclusions",
+    25
+   ],
+   [
+    "Code quality and documentation",
+    15
+   ]
+  ],
+  "skills": [
+   "Python",
+   "Pandas",
+   "Matplotlib",
+   "Data analysis"
+  ]
+ },
+ {
+  "id": "p1",
+  "level": 1,
+  "title": "Gradient Descent Visualizer",
+  "difficulty": "Easy",
+  "problem": "Implement linear regression with gradient descent from scratch using NumPy only, and study the effect of the learning rate.",
+  "use_case": "Gradient descent is how almost every model is trained, from price predictors to large language models.",
+  "requirements": [
+   "Generate data y = 3x + 2 + noise",
+   "Write the loss and its gradients yourself (no sklearn for training)",
+   "Train with at least 3 different learning rates",
+   "Plot the loss curve for each learning rate and the final fitted line",
+   "Explain what happens with a too-large learning rate"
+  ],
+  "dataset": "Synthetic data created with NumPy",
+  "milestones": [
+   "Create the data",
+   "Write loss and gradients",
+   "Training loop",
+   "Experiment with learning rates",
+   "Plot and explain"
+  ],
+  "rubric": [
+   [
+    "Correct gradient math",
+    30
+   ],
+   [
+    "From-scratch implementation",
+    25
+   ],
+   [
+    "Learning-rate experiments",
+    20
+   ],
+   [
+    "Visualization",
+    15
+   ],
+   [
+    "Documentation",
+    10
+   ]
+  ],
+  "skills": [
+   "NumPy",
+   "Calculus",
+   "Optimization",
+   "Matplotlib"
+  ]
+ },
+ {
+  "id": "p2",
+  "level": 2,
+  "title": "House Price Predictor (ML Pipeline)",
+  "difficulty": "Medium",
+  "problem": "Build a full machine learning pipeline that predicts house prices and compare at least two models.",
+  "use_case": "Real estate websites and banks use price models for listings and loan decisions.",
+  "requirements": [
+   "Split the data before any preprocessing",
+   "Build a scikit-learn Pipeline with scaling",
+   "Compare at least 2 models (for example Linear Regression and Random Forest)",
+   "Report cross-validation scores plus RMSE and R2 on the test set",
+   "Discuss signs of overfitting or underfitting"
+  ],
+  "dataset": "California Housing: sklearn.datasets.fetch_california_housing()",
+  "milestones": [
+   "Split data",
+   "Preprocessing pipeline",
+   "Train baseline",
+   "Train second model",
+   "Cross-validate and compare",
+   "Write the analysis"
+  ],
+  "rubric": [
+   [
+    "Problem understanding",
+    10
+   ],
+   [
+    "Preprocessing without data leakage",
+    20
+   ],
+   [
+    "Modeling and comparison",
+    25
+   ],
+   [
+    "Evaluation (CV and metrics)",
+    25
+   ],
+   [
+    "Overfitting analysis",
+    10
+   ],
+   [
+    "Code quality",
+    10
+   ]
+  ],
+  "skills": [
+   "scikit-learn",
+   "Pipelines",
+   "Cross-validation",
+   "Regression"
+  ]
+ },
+ {
+  "id": "p3",
+  "level": 3,
+  "title": "Neural Network from Scratch",
+  "difficulty": "Medium",
+  "problem": "Build a 2-layer neural network with NumPy only and train it to recognize handwritten digits.",
+  "use_case": "This is the core of every deep learning framework. Building it once makes PyTorch feel natural.",
+  "requirements": [
+   "Implement forward propagation with ReLU and softmax",
+   "Implement backpropagation by hand",
+   "Train with mini-batch gradient descent",
+   "Plot the training loss curve",
+   "Reach at least 90% test accuracy"
+  ],
+  "dataset": "sklearn.datasets.load_digits() (8x8 digit images)",
+  "milestones": [
+   "Prepare data",
+   "Forward pass",
+   "Loss function",
+   "Backward pass",
+   "Training loop",
+   "Evaluate accuracy"
+  ],
+  "rubric": [
+   [
+    "Correct forward pass",
+    20
+   ],
+   [
+    "Correct backpropagation",
+    30
+   ],
+   [
+    "Training loop and loss curve",
+    20
+   ],
+   [
+    "Accuracy achieved (90%+)",
+    20
+   ],
+   [
+    "Code quality",
+    10
+   ]
+  ],
+  "skills": [
+   "NumPy",
+   "Backpropagation",
+   "Neural networks",
+   "Classification"
+  ]
+ },
+ {
+  "id": "p4",
+  "level": 4,
+  "title": "Training Tricks Lab",
+  "difficulty": "Medium",
+  "problem": "Train the same small network several ways and measure how optimizers, dropout and batch normalization change the results.",
+  "use_case": "Engineers tune exactly these settings to make a model train faster and generalize better.",
+  "requirements": [
+   "Use one fixed dataset and architecture as a baseline",
+   "Compare SGD and Adam",
+   "Compare with and without dropout",
+   "Compare with and without batch normalization",
+   "Show train and validation curves, and explain what you learned"
+  ],
+  "dataset": "Fashion-MNIST (torchvision.datasets.FashionMNIST) or any small image dataset",
+  "milestones": [
+   "Baseline model",
+   "Optimizer comparison",
+   "Regularization experiments",
+   "Plot all curves",
+   "Write the conclusions"
+  ],
+  "rubric": [
+   [
+    "Experimental design (fair comparisons)",
+    25
+   ],
+   [
+    "Optimizer comparison",
+    20
+   ],
+   [
+    "Regularization experiments",
+    25
+   ],
+   [
+    "Plots and analysis",
+    20
+   ],
+   [
+    "Code quality",
+    10
+   ]
+  ],
+  "skills": [
+   "PyTorch or Keras",
+   "Optimizers",
+   "Regularization",
+   "Experiments"
+  ]
+ },
+ {
+  "id": "p5",
+  "level": 5,
+  "title": "PyTorch Image Classifier Pipeline",
+  "difficulty": "Medium",
+  "problem": "Build a clean, reusable training pipeline in PyTorch with a Dataset, DataLoader, model, training loop and evaluation.",
+  "use_case": "Production teams reuse the same pipeline structure for many models.",
+  "requirements": [
+   "Write an nn.Module model",
+   "Use DataLoaders with a train/validation split",
+   "Write separate train and evaluate functions",
+   "Save the best model and reload it to predict",
+   "Report accuracy and a confusion matrix"
+  ],
+  "dataset": "CIFAR-10 or Fashion-MNIST (a subset is fine on CPU)",
+  "milestones": [
+   "Data loaders",
+   "Model",
+   "Training loop",
+   "Validation and saving",
+   "Load and predict",
+   "Report"
+  ],
+  "rubric": [
+   [
+    "Model and data code",
+    20
+   ],
+   [
+    "Training and evaluation loop",
+    25
+   ],
+   [
+    "Saving and loading models",
+    15
+   ],
+   [
+    "Metrics and confusion matrix",
+    25
+   ],
+   [
+    "Code quality and README",
+    15
+   ]
+  ],
+  "skills": [
+   "PyTorch",
+   "DataLoaders",
+   "Training loops",
+   "Evaluation"
+  ]
+ },
+ {
+  "id": "p6",
+  "level": 6,
+  "title": "Transfer Learning Image Classifier",
+  "difficulty": "Hard",
+  "problem": "Fine-tune a pretrained CNN (for example ResNet18) on a small dataset of your own choice and analyze its mistakes.",
+  "use_case": "Hospitals, farms and factories build image classifiers from small datasets using exactly this method.",
+  "requirements": [
+   "Use a pretrained model and replace the final layer",
+   "Apply data augmentation",
+   "Train first with frozen layers, then fine-tune",
+   "Report accuracy, confusion matrix and show misclassified images",
+   "Write an error analysis: why were these images wrong?"
+  ],
+  "dataset": "A small dataset with 3 to 5 classes (for example flowers, or your own photos)",
+  "milestones": [
+   "Prepare the data",
+   "Load the pretrained model",
+   "Train the new head",
+   "Fine-tune",
+   "Error analysis"
+  ],
+  "rubric": [
+   [
+    "Correct transfer-learning setup",
+    25
+   ],
+   [
+    "Data augmentation",
+    15
+   ],
+   [
+    "Training strategy",
+    20
+   ],
+   [
+    "Evaluation and error analysis",
+    30
+   ],
+   [
+    "Code quality",
+    10
+   ]
+  ],
+  "skills": [
+   "CNN",
+   "Transfer learning",
+   "Augmentation",
+   "Error analysis"
+  ]
+ },
+ {
+  "id": "p7",
+  "level": 7,
+  "title": "Sentiment Analysis with LSTM",
+  "difficulty": "Hard",
+  "problem": "Build a text classifier that predicts whether a review is positive or negative using an embedding layer and an LSTM or GRU.",
+  "use_case": "Companies analyze thousands of reviews and tweets automatically to track customer opinion.",
+  "requirements": [
+   "Clean and tokenize the text, build a vocabulary",
+   "Use an Embedding layer and an LSTM or GRU",
+   "Handle sequence padding correctly",
+   "Report accuracy, precision and recall on a test set",
+   "Show 5 example predictions and explain a mistake"
+  ],
+  "dataset": "IMDB reviews (a subset is fine) or any labeled review dataset",
+  "milestones": [
+   "Text preprocessing",
+   "Vocabulary and padding",
+   "Model",
+   "Training",
+   "Evaluation",
+   "Error examples"
+  ],
+  "rubric": [
+   [
+    "Text preprocessing",
+    20
+   ],
+   [
+    "Model design",
+    25
+   ],
+   [
+    "Training correctness",
+    20
+   ],
+   [
+    "Evaluation metrics",
+    25
+   ],
+   [
+    "Error analysis and documentation",
+    10
+   ]
+  ],
+  "skills": [
+   "NLP",
+   "LSTM",
+   "Embeddings",
+   "Text classification"
+  ]
+ },
+ {
+  "id": "p8",
+  "level": 8,
+  "title": "Attention and a Mini Transformer",
+  "difficulty": "Hard",
+  "problem": "Implement scaled dot-product attention yourself and use it in a small Transformer encoder for text classification.",
+  "use_case": "Transformers power translation, chatbots and search. Understanding attention is the key to all of them.",
+  "requirements": [
+   "Implement scaled dot-product attention with NumPy or PyTorch",
+   "Add positional encoding",
+   "Build a small Transformer encoder block",
+   "Train it on a small text classification task",
+   "Visualize attention weights for 2 example sentences"
+  ],
+  "dataset": "AG News or IMDB subset",
+  "milestones": [
+   "Attention function",
+   "Positional encoding",
+   "Encoder block",
+   "Classifier head",
+   "Training",
+   "Attention visualization"
+  ],
+  "rubric": [
+   [
+    "Correct attention implementation",
+    30
+   ],
+   [
+    "Positional encoding and encoder block",
+    20
+   ],
+   [
+    "Training and results",
+    20
+   ],
+   [
+    "Attention visualization and explanation",
+    20
+   ],
+   [
+    "Code quality",
+    10
+   ]
+  ],
+  "skills": [
+   "Attention",
+   "Transformers",
+   "PyTorch",
+   "NLP"
+  ]
+ },
+ {
+  "id": "p9",
+  "level": 9,
+  "title": "Generative Model: VAE or GAN",
+  "difficulty": "Hard",
+  "problem": "Train a Variational Autoencoder or a GAN and generate new images.",
+  "use_case": "Generative models create product images, art, synthetic training data and more.",
+  "requirements": [
+   "Choose a VAE or a GAN and explain why",
+   "Implement the model and loss functions correctly",
+   "Train and save sample images from each epoch",
+   "Show a grid of generated images",
+   "Discuss how you could evaluate quality and what went wrong"
+  ],
+  "dataset": "MNIST or Fashion-MNIST",
+  "milestones": [
+   "Data",
+   "Model",
+   "Loss functions",
+   "Training with saved samples",
+   "Generate and compare",
+   "Write the discussion"
+  ],
+  "rubric": [
+   [
+    "Model and loss correctness",
+    30
+   ],
+   [
+    "Training process",
+    20
+   ],
+   [
+    "Generated results",
+    20
+   ],
+   [
+    "Evaluation discussion",
+    20
+   ],
+   [
+    "Code quality",
+    10
+   ]
+  ],
+  "skills": [
+   "Generative models",
+   "VAE",
+   "GAN",
+   "PyTorch"
+  ]
+ },
+ {
+  "id": "p10",
+  "level": 10,
+  "title": "Fine-tune a Small Language Model with LoRA",
+  "difficulty": "Hard",
+  "problem": "Fine-tune a small pretrained language model for a text task using LoRA (parameter-efficient fine-tuning).",
+  "use_case": "Companies adapt small open models to their own domain, such as support tickets or legal text, without huge GPUs.",
+  "requirements": [
+   "Pick a small model (for example DistilBERT) and a labeled text dataset",
+   "Apply LoRA with the peft library",
+   "Compare against the model without fine-tuning",
+   "Report trainable-parameter count versus total",
+   "Report metrics and explain your CPU/GPU limits and any subsampling"
+  ],
+  "dataset": "A small Hugging Face dataset such as imdb or ag_news (use a small subset on CPU)",
+  "milestones": [
+   "Choose model and data",
+   "Baseline evaluation",
+   "Add LoRA",
+   "Train",
+   "Evaluate and compare",
+   "Write the report"
+  ],
+  "rubric": [
+   [
+    "Correct LoRA setup",
+    25
+   ],
+   [
+    "Baseline vs fine-tuned comparison",
+    25
+   ],
+   [
+    "Parameter efficiency analysis",
+    15
+   ],
+   [
+    "Metrics and honesty about limits",
+    25
+   ],
+   [
+    "Code quality",
+    10
+   ]
+  ],
+  "skills": [
+   "Hugging Face",
+   "LoRA",
+   "Fine-tuning",
+   "LLMs"
+  ]
+ },
+ {
+  "id": "p11",
+  "level": 11,
+  "title": "Capstone: End-to-End Deep Learning App",
+  "difficulty": "Hard",
+  "problem": "Train a model and ship it as a working application: a FastAPI service, a simple web page, tests, and a README.",
+  "use_case": "This is what a real ML engineer delivers: not a notebook, but something other people can use.",
+  "requirements": [
+   "Train and save a model for a problem of your choice",
+   "Serve it through a FastAPI endpoint with input validation",
+   "Build a simple web UI that calls the endpoint",
+   "Add at least 3 automated tests",
+   "Write a README with setup steps, results and a monitoring plan"
+  ],
+  "dataset": "Your choice (image, text or tabular)",
+  "milestones": [
+   "Define the problem and data",
+   "Train and evaluate",
+   "Build the API",
+   "Build the UI",
+   "Test",
+   "Write the README and monitoring plan"
+  ],
+  "rubric": [
+   [
+    "Model quality and evaluation",
+    25
+   ],
+   [
+    "API design and validation",
+    20
+   ],
+   [
+    "Web UI",
+    10
+   ],
+   [
+    "Tests",
+    15
+   ],
+   [
+    "README and reproducibility",
+    20
+   ],
+   [
+    "Monitoring and deployment plan",
+    10
+   ]
+  ],
+  "skills": [
+   "FastAPI",
+   "Deployment",
+   "MLOps",
+   "End-to-end ML"
+  ]
+ }
+]

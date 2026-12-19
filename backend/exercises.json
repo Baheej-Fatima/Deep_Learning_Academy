@@ -1,0 +1,99 @@
+[
+ {
+  "id": "sum-of-squares",
+  "title": "Sum of squares",
+  "level": "Easy · Python",
+  "prompt": "Write `sum_of_squares(n)` that returns the sum of the squares from 1 to n. Example: for n=3 it is 1+4+9 = 14.",
+  "starter": "def sum_of_squares(n):\n    # write your code here\n    pass\n",
+  "hint": "Use a loop, or `sum(...)` with `range(1, n + 1)`.",
+  "solution": "def sum_of_squares(n):\n    return sum(i * i for i in range(1, n + 1))\n",
+  "tests": [
+   "sum_of_squares(3) == 14",
+   "sum_of_squares(1) == 1",
+   "sum_of_squares(10) == 385"
+  ]
+ },
+ {
+  "id": "relu",
+  "title": "ReLU activation",
+  "level": "Easy · NumPy",
+  "prompt": "Write `relu(x)`, where x is a NumPy array. Negative values become 0 and all other values stay the same.",
+  "starter": "import numpy as np\n\ndef relu(x):\n    pass\n",
+  "hint": "`np.maximum(0, x)` works on the whole array at once.",
+  "solution": "import numpy as np\n\ndef relu(x):\n    return np.maximum(0, x)\n",
+  "tests": [
+   "np.array_equal(relu(np.array([-1, 0, 2])), np.array([0, 0, 2]))",
+   "relu(np.array([-5.0, 3.5])).tolist() == [0.0, 3.5]"
+  ]
+ },
+ {
+  "id": "sigmoid",
+  "title": "Sigmoid activation",
+  "level": "Easy · NumPy",
+  "prompt": "Write `sigmoid(x) = 1 / (1 + e^(-x))`. x can be a number or a NumPy array.",
+  "starter": "import numpy as np\n\ndef sigmoid(x):\n    pass\n",
+  "hint": "Use `np.exp(-x)`.",
+  "solution": "import numpy as np\n\ndef sigmoid(x):\n    return 1 / (1 + np.exp(-x))\n",
+  "tests": [
+   "abs(float(sigmoid(0)) - 0.5) < 1e-9",
+   "np.allclose(sigmoid(np.array([0.0, 2.0])), [0.5, 0.8807970779778823])",
+   "sigmoid(100) > 0.999"
+  ]
+ },
+ {
+  "id": "standardize",
+  "title": "Standardization",
+  "level": "Easy · Statistics",
+  "prompt": "Write `standardize(x)` that returns `(x - mean) / std`, so the result has mean 0 and std 1.",
+  "starter": "import numpy as np\n\ndef standardize(x):\n    pass\n",
+  "hint": "Use `x.mean()` and `x.std()`.",
+  "solution": "import numpy as np\n\ndef standardize(x):\n    return (x - x.mean()) / x.std()\n",
+  "tests": [
+   "abs(standardize(np.array([2, 4, 4, 4, 5, 5, 7, 9])).mean()) < 1e-9",
+   "abs(standardize(np.array([2, 4, 4, 4, 5, 5, 7, 9])).std() - 1) < 1e-9",
+   "np.allclose(standardize(np.array([1.0, 3.0])), [-1, 1])"
+  ]
+ },
+ {
+  "id": "mse",
+  "title": "Mean Squared Error",
+  "level": "Medium · Loss",
+  "prompt": "Write `mse(y_true, y_pred)`: square the differences and take their average.",
+  "starter": "import numpy as np\n\ndef mse(y_true, y_pred):\n    pass\n",
+  "hint": "Take `np.mean` of `(y_true - y_pred) ** 2`.",
+  "solution": "import numpy as np\n\ndef mse(y_true, y_pred):\n    return np.mean((y_true - y_pred) ** 2)\n",
+  "tests": [
+   "mse(np.array([1, 2, 3]), np.array([1, 2, 3])) == 0",
+   "abs(mse(np.array([1, 2, 3]), np.array([2, 2, 5])) - 5 / 3) < 1e-9",
+   "mse(np.array([0.0, 0.0]), np.array([1.0, 1.0])) == 1"
+  ]
+ },
+ {
+  "id": "softmax",
+  "title": "Stable softmax",
+  "level": "Medium · NumPy",
+  "prompt": "Write `softmax(x)`: `e^xi / sum(e^xj)`. It must not produce NaN for large numbers such as 1000.",
+  "starter": "import numpy as np\n\ndef softmax(x):\n    pass\n",
+  "hint": "Subtract `x.max()` before the exponent. The result is the same but it does not overflow.",
+  "solution": "import numpy as np\n\ndef softmax(x):\n    e = np.exp(x - np.max(x))\n    return e / e.sum()\n",
+  "tests": [
+   "abs(softmax(np.array([1.0, 2.0, 3.0])).sum() - 1) < 1e-9",
+   "np.allclose(softmax(np.array([1.0, 2.0, 3.0])), [0.09003057, 0.24472847, 0.66524096])",
+   "not np.isnan(softmax(np.array([1000.0, 1001.0]))).any()"
+  ]
+ },
+ {
+  "id": "gradient-descent",
+  "title": "Gradient descent from scratch",
+  "level": "Medium · Optimization",
+  "prompt": "Write `gradient_descent(lr, steps)` that minimizes `L(w) = (w - 3)^2`. Start at `w = 0` and apply `w = w - lr * grad` at every step. Return `w` at the end. (The gradient is `2 * (w - 3)`.)",
+  "starter": "def gradient_descent(lr, steps):\n    w = 0.0\n    # write your loop here\n    return w\n",
+  "hint": "Inside `for _ in range(steps):` compute the gradient and update w.",
+  "solution": "def gradient_descent(lr, steps):\n    w = 0.0\n    for _ in range(steps):\n        grad = 2 * (w - 3)\n        w = w - lr * grad\n    return w\n",
+  "tests": [
+   "abs(gradient_descent(0.1, 1) - 0.6) < 1e-9",
+   "abs(gradient_descent(0.5, 1) - 3) < 1e-9",
+   "abs(gradient_descent(0.1, 100) - 3) < 1e-6"
+  ]
+ }
+]
