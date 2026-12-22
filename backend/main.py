@@ -655,7 +655,6 @@ def tutor_chat(b: TutorIn, db: Session = Depends(get_db)):
 
 
 # ---------- Progress and achievements ----------
-@app.get("/api/progress")
 def progress(tz: int = 0, db: Session = Depends(get_db)):
     """tz = the browser's offset from UTC in minutes (Pakistan: 300), so days are counted in your own time."""
     rm = roadmap(db); allx = [x for l in rm for x in l["lessons"]]; total = len(allx); done_n = sum(x["done"] for x in allx)
@@ -665,29 +664,51 @@ def progress(tz: int = 0, db: Session = Depends(get_db)):
     def add(at, key):
         d = (at + off).date(); active.add(d)
         if d in idx: act[idx[d]][key] += 1
-    for x in mine(db, Progress): add(x.at, "lessons")
-    for x in mine(db, Attempt): add(x.at, "quizzes")
-    for x in mine(db, Submission): add(x.at, "code_runs")
-    for x in mine(db, ProjectSubmission): add(x.at, "projects")
-    tutor_n = 0
-    for x in mine(db, TutorMessage).filter(TutorMessage.role == "user"): add(x.at, "tutor"); tutor_n += 1
+
+    # Load each user's records once and reuse them
+    progress_rows = mine(db, Progress).all()
+    attempt_rows = mine(db, Attempt).order_by(Attempt.id).all()
+    submission_rows = mine(db, Submission).all()
+    project_rows = mine(db, ProjectSubmission).all()
+    tutor_rows = mine(db, TutorMessage).filter(
+        TutorMessage.role == "user"
+    ).all()
+
+    # Calculate daily activity
+    for x in progress_rows:
+        add(x.at, "lessons")
+
+    for x in attempt_rows:
+        add(x.at, "quizzes")
+
+    for x in submission_rows:
+        add(x.at, "code_runs")
+
+    for x in project_rows:
+        add(x.at, "projects")
+
+    tutor_n = len(tutor_rows)
+
+    for x in tutor_rows:
+        add(x.at, "tutor")
+
     streak, d = 0, today
     if d not in active: d -= dt.timedelta(days=1)
     while d in active: streak += 1; d -= dt.timedelta(days=1)
 
     lt = {l.id: l.title for l in db.query(Lesson)}; vt = {v.id: v.title for v in db.query(Level)}; lvl_of = {l.id: v.idx for v in db.query(Level) for l in v.lessons}
     hist, best = [], {}
-    for a in mine(db, Attempt).order_by(Attempt.id):
+    for a in attempt_rows:
         pc = round(100 * a.score / a.total)
         hist.append({"n": len(hist) + 1, "date": (a.at + off).strftime("%d %b"), "score": pc, "kind": "lesson" if a.lesson_id else "exam",
                      "title": lt.get(a.lesson_id, "Quiz") if a.lesson_id else vt.get(a.level_id, "Level") + " exam"})
         if a.lesson_id: best[a.lesson_id] = max(best.get(a.lesson_id, 0), pc)
     avg = lambda v: round(sum(v) / len(v)) if v else None
     math_v = [b for i, b in best.items() if lvl_of.get(i) == 1]; l0_v = [b for i, b in best.items() if lvl_of.get(i) == 0]; theory_v = [b for i, b in best.items() if lvl_of.get(i, 0) >= 2]
-    lab = mine(db, Submission).all(); solved = len({x.exercise_id for x in lab if x.total and x.passed == x.total})
+    lab = submission_rows; solved = len({x.exercise_id for x in lab if x.total and x.passed == x.total})
     coding_parts = ([avg(l0_v)] if l0_v else []) + ([round(100 * solved / len(EX))] if lab else [])
     pbest, pcnt = {}, {}
-    for x in mine(db, ProjectSubmission): pbest[x.project_id] = max(pbest.get(x.project_id, 0), x.score); pcnt[x.project_id] = pcnt.get(x.project_id, 0) + 1
+    for x in project_rows: pbest[x.project_id] = max(pbest.get(x.project_id, 0), x.score); pcnt[x.project_id] = pcnt.get(x.project_id, 0) + 1
     projects = [{"name": q["title"], "level": f"Level {q['level']}", "difficulty": q["difficulty"], "best": pbest.get(q["id"]), "attempts": pcnt.get(q["id"], 0)} for q in PROJ]
     skills = [{"skill": "Mathematics", "score": avg(math_v), "evidence": f"{len(math_v)} quiz topic(s) in Level 1"},
               {"skill": "Theory", "score": avg(theory_v), "evidence": f"{len(theory_v)} quiz topic(s) in Levels 2 to 11"},
@@ -717,7 +738,6 @@ def progress(tz: int = 0, db: Session = Depends(get_db)):
             "projects_passed": pp, "streak": streak, "activity": act, "history": hist, "skills": skills, "projects": projects, "strong": strong, "weak": weak, "todo": todo,
             "levels": [{"name": l["title"].split(":")[0], "title": l["title"], "done": l["done"], "total": l["total"], "percent": round(100 * l["done"] / l["total"]), "exam": (l["exam"]["passed"] if l["exam"]["available"] else None)} for l in rm],
             "xp": xp, "xp_level": 1 + xp // 200, "xp_into_level": xp % 200, "badges": [{"id": i, "title": t, "desc": d, "earned": bool(e)} for i, t, d, e in B]}
-
 
 # ---------- Quizzes & Exams hub + spaced repetition ----------
 INTERVALS = [0, 1, 3, 7, 14, 30]   # days until the next review after 1, 2, 3, 4, 5 passes in a row
