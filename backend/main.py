@@ -11,7 +11,7 @@ from fastapi.exceptions import HTTPException as _H  # noqa
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from fastapi.exception_handlers import http_exception_handler
 from sqlalchemy import create_engine, Column, Integer, String, Text, DateTime, ForeignKey, UniqueConstraint, text, inspect
-from sqlalchemy.orm import declarative_base, sessionmaker, relationship, Session
+from sqlalchemy.orm import declarative_base, sessionmaker, relationship, Session, selectinload
 from seed_data import CURRICULUM, CONTENT
 from content_loader import sync_content, slug
 import llm
@@ -139,16 +139,70 @@ def get_db(request: Request):
         db.info["uid"] = resolve_uid(db, request); yield db
 
 def roadmap(db: Session):
-    done = {p.lesson_id for p in mine(db, Progress)}
-    exam_ok = {a.level_id for a in mine(db, Attempt) if a.level_id is not None and 100 * a.score >= PASS * a.total}
+    done = {
+        p.lesson_id
+        for p in mine(db, Progress).with_entities(Progress.lesson_id).all()
+    }
+
+    exam_ok = {
+        a.level_id
+        for a in mine(db, Attempt)
+        .filter(
+            Attempt.level_id.isnot(None),
+            Attempt.total > 0,
+            Attempt.score * 100 >= PASS * Attempt.total
+        )
+        .with_entities(Attempt.level_id)
+        .all()
+    }
+
     out, prev_ok = [], True
-    unlock_all = (not PUBLIC and os.getenv("UNLOCK_ALL_LEVELS", "").lower() in ("1", "true", "yes"))  # testing switch
-    for lv in db.query(Level).order_by(Level.idx):
-        ls = [{"id": l.id, "title": l.title, "done": l.id in done, "has_content": bool(l.content), "has_quiz": slug(l.title) in QUIZ} for l in lv.lessons]
-        n = sum(x["done"] for x in ls); has_exam = any(x["has_quiz"] for x in ls); passed = lv.id in exam_ok
-        out.append({"id": lv.id, "idx": lv.idx, "title": lv.title, "total": len(ls), "done": n, "locked": (not prev_ok) and not unlock_all, "lessons": ls,
-                    "exam": {"available": has_exam, "ready": n == len(ls), "passed": passed}})
+    unlock_all = (
+        not PUBLIC
+        and os.getenv("UNLOCK_ALL_LEVELS", "").lower()
+        in ("1", "true", "yes")
+    )
+
+    levels = (
+        db.query(Level)
+        .options(selectinload(Level.lessons))
+        .order_by(Level.idx)
+        .all()
+    )
+
+    for lv in levels:
+        ls = [
+            {
+                "id": l.id,
+                "title": l.title,
+                "done": l.id in done,
+                "has_content": bool(l.content),
+                "has_quiz": slug(l.title) in QUIZ
+            }
+            for l in lv.lessons
+        ]
+
+        n = sum(x["done"] for x in ls)
+        has_exam = any(x["has_quiz"] for x in ls)
+        passed = lv.id in exam_ok
+
+        out.append({
+            "id": lv.id,
+            "idx": lv.idx,
+            "title": lv.title,
+            "total": len(ls),
+            "done": n,
+            "locked": (not prev_ok) and not unlock_all,
+            "lessons": ls,
+            "exam": {
+                "available": has_exam,
+                "ready": n == len(ls),
+                "passed": passed
+            }
+        })
+
         prev_ok = prev_ok and n == len(ls) and (passed or not has_exam)
+
     return out
 
 @app.get("/api/roadmap")
@@ -402,21 +456,43 @@ class SubmitProjectIn(BaseModel):
 def p_get(pid):
     if pid not in PD: raise HTTPException(404, "Project not found")
     return PD[pid]
-def p_unlocked(db, p):
-    if (not PUBLIC and os.getenv("UNLOCK_ALL_LEVELS", "").lower() in ("1", "true", "yes")): return True
-    lv = roadmap(db)[p["level"]]
-    return (not lv["locked"]) and lv["done"] == lv["total"] and (lv["exam"]["passed"] or not lv["exam"]["available"])
+def p_unlocked(db, p, rm=None):
+    if not PUBLIC and os.getenv("UNLOCK_ALL_LEVELS", "").lower() in ("1", "true", "yes"):
+        return True
+
+    if rm is None:
+        rm = roadmap(db)
+
+    lv = rm[p["level"]]
+
+    return (
+        not lv["locked"]
+        and lv["done"] == lv["total"]
+        and (lv["exam"]["passed"] or not lv["exam"]["available"])
+    )
 def p_stats(db, pid):
     subs = mine(db, ProjectSubmission).filter_by(project_id=pid).order_by(ProjectSubmission.id).all()
     return subs, (max(x.score for x in subs) if subs else None)
 
 @app.get("/api/projects")
 def list_projects(db: Session = Depends(get_db)):
-    rm = roadmap(db); out = []
+    rm = roadmap(db)
+    out = []
+
     for p in PROJ:
         subs, best = p_stats(db, p["id"])
-        out.append({"id": p["id"], "title": p["title"], "difficulty": p["difficulty"], "level": rm[p["level"]]["title"], "unlocked": p_unlocked(db, p),
-                    "best": best, "attempts": len(subs), "passed": best is not None and best >= PASS})
+
+        out.append({
+            "id": p["id"],
+            "title": p["title"],
+            "difficulty": p["difficulty"],
+            "level": rm[p["level"]]["title"],
+            "unlocked": p_unlocked(db, p, rm),
+            "best": best,
+            "attempts": len(subs),
+            "passed": best is not None and best >= PASS
+        })
+
     return out
 
 @app.get("/api/projects/{pid}")
@@ -598,7 +674,10 @@ def progress(tz: int = 0, db: Session = Depends(get_db)):
         nx = next(x for x in cur["lessons"] if not x["done"]); todo.append({"kind": "lesson", "text": f"Next lesson: {nx['title']} ({cur['title'].split(':')[0]})", "lesson_id": nx["id"]})
     for l in rm:
         if not l["locked"] and l["exam"]["available"] and l["exam"]["ready"] and not l["exam"]["passed"]: todo.append({"kind": "exam", "text": f"Take the exam for {l['title'].split(':')[0]}", "page": "exams"})
-    ready = [p for p in PROJ if p_unlocked(db, p) and p["id"] not in pbest]
+    ready = [
+    p for p in PROJ
+    if p_unlocked(db, p, rm) and p["id"] not in pbest
+]
     if ready: todo.append({"kind": "project", "text": f"{len(ready)} project(s) ready to start, for example: {ready[0]['title']}", "page": "projects"})
     dn = len(due_list(db))
     if dn: todo.insert(0, {"kind": "due", "text": f"Revision due: {dn} topic(s). Review them before you forget.", "page": "exams"})
