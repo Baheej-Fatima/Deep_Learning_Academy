@@ -46,3 +46,15 @@ Open **AI Tutor** in the sidebar, or press "Ask the AI tutor about this lesson" 
 
 ## Quizzes & Exams and revision
 **Quizzes & Exams** lists every lesson quiz and level exam with your best score and attempts. Topics you pass come back for revision after 1, 3, 7, 14 and 30 days (spaced repetition); failing a review sends the topic back to the start. **My Courses** shows the same level and lesson list as the Learning Roadmap.
+
+## Deploying
+See `DEPLOY.md` (Docker image, Postgres, `APP_MODE=public`, hosting choices and a smoke-test checklist).
+
+## Accounts
+On a public server (`APP_MODE=public`) visitors choose "Try it as a guest" or create an account, and every user has their own data. In local mode there is no sign-in. Details in `DEPLOY.md`.
+
+## Coding Lab in the browser
+On a public server the Coding Lab runs Python in the visitor's browser (Pyodide). Locally it uses your own Python, unless you add `BROWSER_LAB=on` to `backend/.env`.
+
+## Launching
+See `LAUNCH.md` for the step-by-step guide (Render, rehearsal, go-live, LinkedIn post, troubleshooting).

@@ -1,4 +1,5 @@
 import { cloneElement, useEffect, useRef, useState } from "react";
+import { runPython, warmUp } from "./pyrunner.js";
 import ReactMarkdown from "react-markdown";
 import { ResponsiveContainer, BarChart, Bar as RBar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, LineChart, Line, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar, ReferenceLine, Cell, LabelList } from "recharts";
 import remarkGfm from "remark-gfm";
@@ -8,7 +9,7 @@ import { fixMath } from "./md.js";
 import { LayoutDashboard, Map, BookOpen, Bot, Code2, ClipboardCheck, FolderKanban, BarChart3, Trophy, Briefcase, Settings, Lock, Check, Flame } from "lucide-react";
 
 const Md = ({ children }) => <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeKatex]} components={{ table: ({ node, ...p }) => <div className="overflow-x-auto"><table {...p} /></div> }}>{fixMath(children)}</ReactMarkdown>;
-const api = async (path, opts) => { const r = await fetch("/api" + path, opts); if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || "Server error"); return r.json(); };
+const api = async (path, opts) => { const r = await fetch("/api" + path, opts); if (!r.ok) { if (r.status === 401 && !path.startsWith("/auth/")) window.dispatchEvent(new Event("auth-required")); throw new Error((await r.json().catch(() => ({}))).detail || "Server error"); } return r.json(); };
 const NAV = [["dashboard","Dashboard",LayoutDashboard],["roadmap","Learning Roadmap",Map],["courses","My Courses",BookOpen,2],["tutor","AI Tutor",Bot,4],["lab","Coding Lab",Code2,3],["exams","Quizzes & Exams",ClipboardCheck,3],["projects","Projects",FolderKanban,5],["progress","My Progress",BarChart3,6],["achievements","Achievements",Trophy,6],["portfolio","Portfolio",Briefcase,5],["settings","Settings",Settings]];
 
 function useLoad(fn, deps) {
@@ -75,23 +76,34 @@ function Quiz({ q, retry, back }) {
     {err && <p className="text-red-400">{err}</p>}</div>}</State>;
 }
 
-function Lab() {
+function Lab({ cfg }) {
   const [sel, setSel] = useState(null); const [s] = useLoad(() => api("/exercises"), [sel]);
-  if (sel) return <Editor id={sel} back={() => setSel(null)} />;
-  return <State s={s}>{ex => <div className="space-y-3 max-w-3xl"><h1 className="text-2xl font-bold">Coding Lab</h1><p className="text-slate-400 text-sm">{ex.filter(e => e.solved).length}/{ex.length} solved</p>
+  useEffect(() => { if (cfg && cfg.browser_lab) warmUp().catch(() => {}); }, [cfg]);   // start downloading Python while the visitor reads the list
+  if (sel) return <Editor id={sel} back={() => setSel(null)} cfg={cfg} />;
+  return <State s={s}>{ex => <div className="space-y-3 max-w-3xl"><h1 className="text-2xl font-bold">Coding Lab</h1>{cfg && cfg.browser_lab && <p className="text-xs text-slate-500">🌐 Your code runs inside your own browser. Python and NumPy are downloaded once (about 15 MB) and then kept for next time.</p>}<p className="text-slate-400 text-sm">{ex.filter(e => e.solved).length}/{ex.length} solved</p>
     {ex.map(e => <Card key={e.id}><button className="w-full text-left flex justify-between gap-2" onClick={() => setSel(e.id)}><span>{e.solved ? "✅ " : ""}{e.title}</span><span className="text-sm text-slate-400">{e.level} · {e.attempts} attempt(s)</span></button></Card>)}</div>}</State>;
 }
-function Editor({ id, back }) {
+function Editor({ id, back, cfg }) {
   const [s] = useLoad(() => api("/exercises/" + id), [id]);
-  const [code, setCode] = useState(null), [r, setR] = useState(null), [busy, setBusy] = useState(false), [sol, setSol] = useState(null), [hint, setHint] = useState(false), [err, setErr] = useState(""), [tried, setTried] = useState(false);
+  const [code, setCode] = useState(null), [r, setR] = useState(null), [busy, setBusy] = useState(false), [sol, setSol] = useState(null), [hint, setHint] = useState(false), [err, setErr] = useState(""), [tried, setTried] = useState(false), [note, setNote] = useState("");
   const post = (path, body) => api(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
   return <State s={s}>{d => { const val = code ?? d.last_code ?? d.starter;
-    const run = async () => { setBusy(true); setErr(""); try { setR(await post(`/exercises/${id}/run`, { code: val })); setTried(true); } catch (e) { setErr(e.message); } setBusy(false); };
+    const run = async () => { setBusy(true); setErr("");
+      try {
+        if (cfg && cfg.browser_lab) {   // Python runs in the visitor's browser; the server only stores the result
+          setNote("Starting Python… the first time can take up to a minute.");
+          const res = await runPython(val, d.tests); setNote("");
+          const names = res.tests.map(([name, ok]) => ({ name, ok })), passed = names.filter(t => t.ok).length;
+          setR({ passed, total: d.tests.length, all_passed: !res.timeout && passed === d.tests.length, tests: names, stdout: res.stdout, timeout: !!res.timeout,
+            stderr: res.timeout ? "Time limit (10 seconds) exceeded. Is there an infinite loop?" : res.stderr });
+          setTried(true); await post(`/exercises/${id}/report`, { code: val, passed, total: d.tests.length });
+        } else { setR(await post(`/exercises/${id}/run`, { code: val })); setTried(true); }
+      } catch (e) { setErr(e.message); setNote(""); } setBusy(false); };
     const showSol = async () => { try { setSol((await api(`/exercises/${id}/solution`)).solution); } catch (e) { setErr(e.message); } };
     return <div className="max-w-3xl space-y-3"><button onClick={back} className="text-blue-400">← Back</button><h1 className="text-xl font-bold">{d.title}</h1>
       <Card><div className="md"><Md>{d.prompt}</Md></div></Card>
       <textarea value={val} onChange={e => setCode(e.target.value)} spellCheck={false} onKeyDown={e => { if (e.key === "Tab") { e.preventDefault(); const t = e.target, a = t.selectionStart; setCode(val.slice(0, a) + "    " + val.slice(t.selectionEnd)); requestAnimationFrame(() => t.setSelectionRange(a + 4, a + 4)); } }} className="w-full h-64 rounded-xl bg-slate-950 border border-slate-700 p-3 font-mono text-sm" />
-      <div className="flex gap-2 flex-wrap"><button disabled={busy} onClick={run} className="rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-50 px-4 py-2">{busy ? "Running…" : "▶ Run tests"}</button>
+      <div className="flex gap-2 flex-wrap"><button disabled={busy} onClick={run} className="rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-50 px-4 py-2">{busy ? "Running…" : "▶ Run tests"}</button>{note && <span className="text-sm text-slate-400 self-center">{note}</span>}
         <button onClick={() => setHint(true)} className="rounded-xl border border-slate-600 px-4 py-2">💡 Hint</button>
         <button disabled={!(d.attempts > 0 || tried)} onClick={showSol} className="rounded-xl border border-slate-600 disabled:opacity-40 px-4 py-2">Solution{!(d.attempts > 0 || tried) && " (try first)"}</button></div>
       {hint && <p className="text-amber-400 text-sm">💡 {d.hint}</p>}{err && <p className="text-red-400">{err}</p>}
@@ -102,13 +114,13 @@ function Editor({ id, back }) {
 }
 
 const post = (path, body) => api(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-function Projects() {
+function Projects({ cfg }) {
   const [sel, setSel] = useState(null); const [s] = useLoad(() => api("/projects"), [sel]);
-  if (sel) return <ProjectDetail id={sel} back={() => setSel(null)} />;
+  if (sel) return <ProjectDetail id={sel} back={() => setSel(null)} cfg={cfg} />;
   return <State s={s}>{ps => <div className="space-y-3 max-w-3xl"><h1 className="text-2xl font-bold">Projects</h1><p className="text-slate-400 text-sm">Finish a level (all lessons and its exam) to unlock its project. Score 70 or more to pass.</p>
     {ps.map(p => <Card key={p.id}><button className="w-full text-left flex justify-between gap-2" onClick={() => setSel(p.id)}><span>{p.passed ? "✅ " : p.unlocked ? "" : "🔒 "}{p.title}</span><span className="text-sm text-slate-400">{p.difficulty} · {p.level}{p.best != null && " · best " + p.best}</span></button></Card>)}</div>}</State>;
 }
-function ProjectDetail({ id, back }) {
+function ProjectDetail({ id, back, cfg }) {
   const [s] = useLoad(() => api("/projects/" + id), [id]);
   const [f, setF] = useState({ github_url: "", description: "", code: "", results: "", run_code: false }), [busy, setBusy] = useState(false), [res, setRes] = useState(null), [err, setErr] = useState("");
   const set = k => e => setF({ ...f, [k]: e.target.type === "checkbox" ? e.target.checked : e.target.value });
@@ -127,7 +139,7 @@ function ProjectDetail({ id, back }) {
       <textarea className={box + " mb-2 h-28"} placeholder="Description / README: what you built, how, and what you learned" value={f.description} onChange={set("description")} />
       <textarea className={box + " mb-2 h-48 font-mono"} placeholder="Your main code (paste it here)" value={f.code} onChange={set("code")} spellCheck={false} />
       <textarea className={box + " mb-2 h-24"} placeholder="Results: accuracy, loss values, observations…" value={f.results} onChange={set("results")} />
-      <label className="text-sm flex gap-2 mb-3"><input type="checkbox" checked={f.run_code} onChange={set("run_code")} /> Also run my code on this computer (2 minute limit) and include its output in the review</label>
+      {(!cfg || cfg.code_execution) && <label className="text-sm flex gap-2 mb-3"><input type="checkbox" checked={f.run_code} onChange={set("run_code")} /> Also run my code on this computer (2 minute limit) and include its output in the review</label>}
       <p className="text-sm text-slate-400 mb-2">Reviews left today: {Math.max(0, d.reviews_left - used)}/{d.daily_limit}</p><button disabled={busy || d.reviews_left - used <= 0} onClick={submit} className="rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-50 px-4 py-2">{busy ? "Reviewing… (can take a minute)" : "Submit for review"}</button>{err && <p className="text-red-400 mt-2">{err}</p>}</Card>}
     {res && <Card><p className={"text-lg font-bold " + (res.passed ? "text-green-400" : "text-red-400")}>{res.score}/100 – {res.passed ? "Passed ✓" : "Not passed yet (70 needed)"}</p><p className="text-sm text-slate-300 mt-1">{res.summary}</p>
       <div className="mt-3">{res.scores.map(x => <div key={x.name} className="text-sm mb-1"><div className="flex justify-between"><b>{x.name}</b><span>{x.points}/{x.max}</span></div><div className="text-slate-400">{x.comment}</div></div>)}</div>
@@ -287,16 +299,58 @@ export function RoadmapView({ rm, ps, go }) {
 }
 function RoadmapPath({ go }) { const [s] = useLoad(() => Promise.all([api("/roadmap"), api("/projects")]), []); return <State s={s}>{([rm, ps]) => <RoadmapView rm={rm} ps={ps} go={go} />}</State>; }
 
-function SettingsPage() {
-  const [name, setName] = useState(""); const [msg, setMsg] = useState("");
+export function AccountCard({ me, setMe }) {
+  const [f, setF] = useState({ email: "", password: "", name: "" }), [msg, setMsg] = useState(""), [busy, setBusy] = useState(false), [sure, setSure] = useState(false);
+  const set = k => e => setF({ ...f, [k]: e.target.value });
+  const run = async fn => { setBusy(true); setMsg(""); try { await fn(); } catch (e) { setMsg(e.message); } setBusy(false); };
+  const inp = "w-full mt-1 mb-2 rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm";
+  if (!me) return null;
+  if (me.kind === "owner") return <Card><h2 className="font-semibold">Account</h2><p className="text-sm text-slate-400">You are using the local version. Your progress is saved on this computer, and no sign-in is needed.</p></Card>;
+  if (me.kind === "guest") return <Card><h2 className="font-semibold">Keep your progress</h2><p className="text-sm text-slate-400 mb-2">You are a guest. Create a free account to keep your progress and open it on any device. Everything you did so far is kept.</p>
+    <form onSubmit={e => { e.preventDefault(); run(async () => setMe((await post("/auth/register", f)).user)); }}>
+      <input className={inp} placeholder="Your name (optional)" value={f.name} onChange={set("name")} /><input className={inp} type="email" placeholder="Email" value={f.email} onChange={set("email")} required />
+      <input className={inp} type="password" placeholder="Password (8 characters or more)" value={f.password} onChange={set("password")} required />
+      <button disabled={busy} className="rounded-xl bg-blue-600 hover:bg-blue-500 disabled:opacity-50 px-4 py-2">Create account</button></form>
+    {msg && <p className="text-sm text-red-400 mt-2">{msg}</p>}
+    <div className="border-t border-slate-800 mt-4 pt-3"><button onClick={() => setSure(true)} className="text-sm text-slate-400 underline">Delete my guest data</button>
+      {sure && <p className="text-sm mt-2">This removes all your progress for good. <button onClick={() => run(async () => { await api("/auth/account", { method: "DELETE" }); setMe(null); })} className="text-red-400 underline">Yes, delete everything</button> · <button onClick={() => setSure(false)} className="underline">Cancel</button></p>}</div></Card>;
+  return <Card><h2 className="font-semibold">Account</h2><p className="text-sm text-slate-400">Signed in as <b className="text-slate-200">{me.email}</b></p>
+    <div className="flex gap-3 mt-3 flex-wrap"><button disabled={busy} onClick={() => run(async () => { await post("/auth/logout", {}); setMe(null); })} className="rounded-xl border border-slate-600 px-4 py-2 text-sm">Sign out</button>
+      <button onClick={() => setSure(true)} className="text-sm text-slate-400 underline">Delete my account and data</button></div>
+    {sure && <p className="text-sm mt-3">This removes your account and all your progress for good. <button onClick={() => run(async () => { await api("/auth/account", { method: "DELETE" }); setMe(null); })} className="text-red-400 underline">Yes, delete everything</button> · <button onClick={() => setSure(false)} className="underline">Cancel</button></p>}
+    {msg && <p className="text-sm text-red-400 mt-2">{msg}</p>}</Card>;
+}
+export function AuthScreen({ onAuth }) {
+  const [tab, setTab] = useState("signin"), [f, setF] = useState({ email: "", password: "", name: "" }), [busy, setBusy] = useState(false), [err, setErr] = useState("");
+  const set = k => e => setF({ ...f, [k]: e.target.value });
+  const go = async (path, body) => { setBusy(true); setErr(""); try { onAuth((await post(path, body)).user); } catch (e) { setErr(e.message); setBusy(false); } };
+  const inp = "w-full mt-1 mb-3 rounded-lg bg-slate-900 border border-slate-700 px-3 py-2";
+  return <div className="min-h-screen flex items-center justify-center p-4"><div className="w-full max-w-md space-y-4">
+    <div className="text-center"><img src="/tutor-bot.png" alt="" className="w-24 h-24 mx-auto" /><h1 className="text-3xl font-bold">DeepLearn Academy</h1>
+      <p className="text-slate-400 mt-1">Learn deep learning from zero to advanced, with lessons, quizzes, coding practice, projects and an AI tutor.</p></div>
+    <Card><button disabled={busy} onClick={() => go("/auth/guest", {})} className="w-full rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 disabled:opacity-50 py-3 font-semibold">▶ Try it as a guest</button>
+      <p className="text-xs text-slate-500 mt-2 text-center">No sign-up needed. You can create an account later and keep everything you did.</p></Card>
+    <Card><div className="flex gap-2 mb-3">{[["signin", "Sign in"], ["signup", "Create account"]].map(([k, t]) => <button key={k} onClick={() => { setTab(k); setErr(""); }} className={"flex-1 rounded-lg py-1.5 text-sm border " + (tab === k ? "bg-blue-600 border-blue-600" : "border-slate-700 hover:bg-slate-800")}>{t}</button>)}</div>
+      <form onSubmit={e => { e.preventDefault(); go(tab === "signin" ? "/auth/login" : "/auth/register", f); }}>
+        {tab === "signup" && <><label className="text-sm text-slate-400">Your name (optional)</label><input className={inp} value={f.name} onChange={set("name")} /></>}
+        <label className="text-sm text-slate-400">Email</label><input className={inp} type="email" value={f.email} onChange={set("email")} required />
+        <label className="text-sm text-slate-400">Password</label><input className={inp} type="password" value={f.password} onChange={set("password")} required placeholder={tab === "signup" ? "8 characters or more" : ""} />
+        <button disabled={busy} className="w-full rounded-xl border border-blue-500/60 text-blue-300 hover:bg-blue-500/10 disabled:opacity-50 py-2">{tab === "signin" ? "Sign in" : "Create account"}</button></form>
+      {err && <p className="text-sm text-red-400 mt-3">{err}</p>}</Card>
+    <p className="text-xs text-slate-500 text-center px-2">Privacy: we store your learning progress, and your email and a scrambled (hashed) password if you create an account. You can delete everything any time in Settings. Lessons and quizzes are written with the help of AI and can contain mistakes.</p></div></div>;
+}
+function SettingsPage({ me, setMe }) {
+  const [name, setName] = useState(me ? me.name : ""); const [msg, setMsg] = useState("");
   return <div className="max-w-md space-y-3"><h1 className="text-2xl font-bold">Settings</h1><Card><label className="text-sm text-slate-400">Your name</label>
     <input value={name} onChange={e => setName(e.target.value)} className="w-full mt-1 rounded-lg bg-slate-900 border border-slate-700 px-3 py-2" />
-    <button onClick={async () => { try { await api("/profile", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name }) }); setMsg("Saved ✓"); } catch (e) { setMsg(e.message); } }} className="mt-3 rounded-xl bg-blue-600 px-4 py-2">Save</button><p className="text-sm mt-2 text-slate-400">{msg}</p></Card></div>;
+    <button onClick={async () => { try { await api("/profile", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name }) }); setMsg("Saved ✓"); if (setMe && me) setMe({ ...me, name }); } catch (e) { setMsg(e.message); } }} className="mt-3 rounded-xl bg-blue-600 px-4 py-2">Save</button><p className="text-sm mt-2 text-slate-400">{msg}</p></Card><AccountCard me={me} setMe={setMe} /></div>;
 }
 
-export default function App() {
+function Shell({ me, setMe }) {
   const [page, setPage] = useState("dashboard"); const [lesson, setLesson] = useState(null);
   const openLesson = id => { setLesson(id); setPage("lesson"); };
+  const [cfg, setCfg] = useState({ code_execution: true });
+  useEffect(() => { api("/config").then(setCfg).catch(() => {}); }, []);
   const [courseFocus, setCourseFocus] = useState(0);
   const [lessonTitle, setLessonTitle] = useState("");
   const [tutorCtx, setTutorCtx] = useState(null); const openTutor = c => { setTutorCtx(c); setPage("tutor"); };
@@ -307,8 +361,22 @@ export default function App() {
       <div className="font-bold text-lg px-2 py-3">🧠 DeepLearn Academy</div>
       <nav className="flex md:block overflow-x-auto gap-1">{NAV.map(([k, label, Icon, phase]) => { const live = ["dashboard", "roadmap", "courses", "exams", "lab", "tutor", "projects", "portfolio", "progress", "achievements", "settings"].includes(k);
         return <button key={k} disabled={!live} onClick={() => nav(k)} className={"flex items-center gap-2 w-full whitespace-nowrap rounded-lg px-3 py-2 text-sm " + (page === k || (k === "courses" && page === "lesson") ? "bg-blue-600/20 text-blue-300" : live ? "hover:bg-slate-800" : "text-slate-600")}>
-          <Icon size={16} />{label}{!live && phase && <span className="ml-auto text-[10px]">P{phase}</span>}</button>; })}</nav></aside>
-    <main className="flex-1 p-4 md:p-8 pb-28">{page === "dashboard" && <Dashboard open={openLesson} />}{page === "roadmap" && <RoadmapPath go={i => { setCourseFocus(i); setPage("courses"); }} />}{page === "courses" && <Courses open={openLesson} exam={openQuiz} focus={courseFocus} />}{page === "exams" && <Assessments open={q => openQuiz(q, "exams")} />}{page === "lesson" && <Lesson id={lesson} quiz={openQuiz} ask={openTutor} report={setLessonTitle} back={() => nav("courses")} />}{page === "quiz" && <Quiz key={quiz.k} q={quiz.q} retry={() => openQuiz(quiz.q, quiz.from)} back={() => nav(quiz.from)} />}{page === "lab" && <Lab />}{page === "progress" && <MyProgress go={nav} openLesson={openLesson} openQuiz={q => openQuiz(q, "progress")} />}{page === "achievements" && <Achievements />}{page === "tutor" && <Tutor ctx={tutorCtx} setCtx={setTutorCtx} />}{page === "projects" && <Projects />}{page === "portfolio" && <Portfolio />}{page === "settings" && <SettingsPage />}</main>
+          <Icon size={16} />{label}{!live && phase && <span className="ml-auto text-[10px]">P{phase}</span>}</button>; })}</nav>
+      <div className="hidden md:block mt-6 px-2 text-xs text-slate-400"><div className="font-semibold text-slate-200 text-sm">{me.name}</div>
+        <div>{me.kind === "guest" ? "Guest · progress is tied to this browser" : me.kind === "owner" ? "Local mode" : me.email}</div>
+        {me.kind === "guest" && <button onClick={() => nav("settings")} className="mt-1 text-blue-400 underline text-left">Create an account to keep your progress</button>}</div></aside>
+    <main className="flex-1 p-4 md:p-8 pb-28">{page === "dashboard" && <Dashboard open={openLesson} />}{page === "roadmap" && <RoadmapPath go={i => { setCourseFocus(i); setPage("courses"); }} />}{page === "courses" && <Courses open={openLesson} exam={openQuiz} focus={courseFocus} />}{page === "exams" && <Assessments open={q => openQuiz(q, "exams")} />}{page === "lesson" && <Lesson id={lesson} quiz={openQuiz} ask={openTutor} report={setLessonTitle} back={() => nav("courses")} />}{page === "quiz" && <Quiz key={quiz.k} q={quiz.q} retry={() => openQuiz(quiz.q, quiz.from)} back={() => nav(quiz.from)} />}{page === "lab" && <Lab cfg={cfg} />}{page === "progress" && <MyProgress go={nav} openLesson={openLesson} openQuiz={q => openQuiz(q, "progress")} />}{page === "achievements" && <Achievements />}{page === "tutor" && <Tutor ctx={tutorCtx} setCtx={setTutorCtx} />}{page === "projects" && <Projects cfg={cfg} />}{page === "portfolio" && <Portfolio />}{page === "settings" && <SettingsPage me={me} setMe={setMe} />}</main>
     {page !== "tutor" && <div className="tutor-fab-wrap"><span className="tutor-tip">Ask AI Tutor</span><div className="tutor-shadow" />
       <button aria-label="Open AI Tutor" className="tutor-fab" onClick={() => { setTutorCtx(page === "lesson" && lesson ? { id: lesson, title: lessonTitle || "this lesson" } : null); setPage("tutor"); }}><img src="/tutor-bot.png" alt="" draggable="false" /></button></div>}</div>;
+}
+
+export default function App() {
+  const [me, setMe] = useState(undefined);   // undefined = still checking, null = signed out
+  useEffect(() => {
+    api("/auth/me").then(d => setMe(d.authenticated ? d.user : null)).catch(() => setMe(null));
+    const out = () => setMe(null); window.addEventListener("auth-required", out); return () => window.removeEventListener("auth-required", out);
+  }, []);
+  if (me === undefined) return <div className="p-8 text-slate-400">Loading…</div>;
+  if (me === null) return <AuthScreen onAuth={setMe} />;
+  return <Shell key={me.id} me={me} setMe={setMe} />;
 }

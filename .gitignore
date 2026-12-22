@@ -2,23 +2,36 @@
 .env
 .env.*
 !.env.example
+*.pem
 
 # ---- Python ----
 venv/
 .venv/
+env/
 __pycache__/
 *.pyc
+.pytest_cache/
 
 # ---- Node / frontend build ----
 node_modules/
 dist/
+.vite/
+npm-debug.log*
 
-# ---- local database (your learning progress lives here) ----
+# ---- local databases and backups (they hold your progress and users' data) ----
 *.db
+*.sqlite
 *.sqlite3
+*.dump
+backup*.sql
+
+# ---- downloaded update zips, logs ----
+*.zip
+*.log
 
 # ---- editor / system files ----
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
+desktop.ini

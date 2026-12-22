@@ -1,0 +1,21 @@
+# Production-like test on your own computer:  docker compose up --build   then open http://localhost:8000
+services:
+  db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: academy, POSTGRES_PASSWORD: academy, POSTGRES_DB: academy }
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U academy"], interval: 5s, timeout: 5s, retries: 10 }
+  app:
+    build: .
+    ports: ["8000:8000"]
+    env_file:
+      - path: ./backend/.env      # your AI_PROVIDER and AI_API_KEY (the file is optional)
+        required: false
+    environment:
+      APP_MODE: public
+      COOKIE_SECURE: "false"   # this test runs on plain http://localhost; real hosting uses https
+      DATABASE_URL: postgresql://academy:academy@db:5432/academy
+    depends_on:
+      db: { condition: service_healthy }
+volumes:
+  pgdata:
