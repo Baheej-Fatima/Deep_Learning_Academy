@@ -475,12 +475,37 @@ def p_stats(db, pid):
     return subs, (max(x.score for x in subs) if subs else None)
 
 @app.get("/api/projects")
+
+@app.get("/api/projects")
 def list_projects(db: Session = Depends(get_db)):
     rm = roadmap(db)
+
+    # Fetch all submissions of the signed-in user in ONE query
+    all_subs = mine(db, ProjectSubmission).all()
+
+    # Group submissions by project ID
+    stats = {}
+
+    for sub in all_subs:
+        pid = sub.project_id
+
+        if pid not in stats:
+            stats[pid] = {"attempts": 0, "best": None}
+
+        stats[pid]["attempts"] += 1
+
+        if stats[pid]["best"] is None or sub.score > stats[pid]["best"]:
+            stats[pid]["best"] = sub.score
+
     out = []
 
     for p in PROJ:
-        subs, best = p_stats(db, p["id"])
+        project_stats = stats.get(
+            p["id"],
+            {"attempts": 0, "best": None}
+        )
+
+        best = project_stats["best"]
 
         out.append({
             "id": p["id"],
@@ -489,11 +514,12 @@ def list_projects(db: Session = Depends(get_db)):
             "level": rm[p["level"]]["title"],
             "unlocked": p_unlocked(db, p, rm),
             "best": best,
-            "attempts": len(subs),
+            "attempts": project_stats["attempts"],
             "passed": best is not None and best >= PASS
         })
 
     return out
+
 
 @app.get("/api/projects/{pid}")
 def get_project(pid: str, db: Session = Depends(get_db)):
