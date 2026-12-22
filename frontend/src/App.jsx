@@ -348,6 +348,7 @@ function SettingsPage({ me, setMe }) {
 
 function Shell({ me, setMe }) {
   const [page, setPage] = useState("dashboard"); const [lesson, setLesson] = useState(null);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const openLesson = id => { setLesson(id); setPage("lesson"); };
   const [cfg, setCfg] = useState({ code_execution: true });
   useEffect(() => { api("/config").then(setCfg).catch(() => {}); }, []);
@@ -355,17 +356,53 @@ function Shell({ me, setMe }) {
   const [lessonTitle, setLessonTitle] = useState("");
   const [tutorCtx, setTutorCtx] = useState(null); const openTutor = c => { setTutorCtx(c); setPage("tutor"); };
   const [quiz, setQuiz] = useState(null); const openQuiz = (q, from) => { setQuiz({ q, k: Date.now(), from: from || "courses" }); setPage("quiz"); };
-  const nav = p => { setLesson(null); setPage(p); };
-  return <div className="min-h-screen md:flex">
-    <aside className="md:w-60 shrink-0 border-r border-slate-800 bg-slate-950 p-3 md:min-h-screen">
-      <div className="font-bold text-lg px-2 py-3">🧠 DeepLearn Academy</div>
-      <nav className="flex md:block overflow-x-auto gap-1">{NAV.map(([k, label, Icon, phase]) => { const live = ["dashboard", "roadmap", "courses", "exams", "lab", "tutor", "projects", "portfolio", "progress", "achievements", "settings"].includes(k);
-        return <button key={k} disabled={!live} onClick={() => nav(k)} className={"flex items-center gap-2 w-full whitespace-nowrap rounded-lg px-3 py-2 text-sm " + (page === k || (k === "courses" && page === "lesson") ? "bg-blue-600/20 text-blue-300" : live ? "hover:bg-slate-800" : "text-slate-600")}>
-          <Icon size={16} />{label}{!live && phase && <span className="ml-auto text-[10px]">P{phase}</span>}</button>; })}</nav>
-      <div className="hidden md:block mt-6 px-2 text-xs text-slate-400"><div className="font-semibold text-slate-200 text-sm">{me.name}</div>
+const nav = p => { setLesson(null); setPage(p); setMobileNavOpen(false); };  return <div className="min-h-screen md:flex">
+    <aside className="shrink-0 border-r border-slate-800 bg-slate-950 p-3 md:w-60 md:min-h-screen">
+      <div className="flex items-center justify-between">
+        <div className="font-bold text-lg px-2 py-3">🧠 DeepLearn Academy</div>
+
+        <button
+          className="md:hidden rounded-lg border border-slate-700 px-3 py-2 text-slate-200"
+          onClick={() => setMobileNavOpen(v => !v)}
+          aria-label="Toggle navigation"
+        >
+          {mobileNavOpen ? "✕" : "☰"}
+        </button>
+      </div>
+
+      <nav className={`${mobileNavOpen ? "flex" : "hidden"} md:flex md:flex-col flex-col gap-1 mt-2`}>
+        {NAV.map(([k, label, Icon, phase]) => {
+          const live = ["dashboard", "roadmap", "courses", "exams", "lab", "tutor", "projects", "portfolio", "progress", "achievements", "settings"].includes(k);
+
+          return (
+            <button
+              key={k}
+              disabled={!live}
+              onClick={() => nav(k)}
+              className={"flex items-center gap-2 w-full whitespace-nowrap rounded-lg px-3 py-2 text-sm " +
+                (page === k || (k === "courses" && page === "lesson")
+                  ? "bg-blue-600/20 text-blue-300"
+                  : live ? "hover:bg-slate-800" : "text-slate-600")}
+            >
+              <Icon size={16} />
+              {label}
+              {!live && phase && <span className="ml-auto text-[10px]">P{phase}</span>}
+            </button>
+          );
+        })}
+      </nav>
+
+      <div className="hidden md:block mt-6 px-2 text-xs text-slate-400">
+        <div className="font-semibold text-slate-200 text-sm">{me.name}</div>
         <div>{me.kind === "guest" ? "Guest · progress is tied to this browser" : me.kind === "owner" ? "Local mode" : me.email}</div>
-        {me.kind === "guest" && <button onClick={() => nav("settings")} className="mt-1 text-blue-400 underline text-left">Create an account to keep your progress</button>}</div></aside>
-    <main className="flex-1 p-4 md:p-8 pb-28">{page === "dashboard" && <Dashboard open={openLesson} />}{page === "roadmap" && <RoadmapPath go={i => { setCourseFocus(i); setPage("courses"); }} />}{page === "courses" && <Courses open={openLesson} exam={openQuiz} focus={courseFocus} />}{page === "exams" && <Assessments open={q => openQuiz(q, "exams")} />}{page === "lesson" && <Lesson id={lesson} quiz={openQuiz} ask={openTutor} report={setLessonTitle} back={() => nav("courses")} />}{page === "quiz" && <Quiz key={quiz.k} q={quiz.q} retry={() => openQuiz(quiz.q, quiz.from)} back={() => nav(quiz.from)} />}{page === "lab" && <Lab cfg={cfg} />}{page === "progress" && <MyProgress go={nav} openLesson={openLesson} openQuiz={q => openQuiz(q, "progress")} />}{page === "achievements" && <Achievements />}{page === "tutor" && <Tutor ctx={tutorCtx} setCtx={setTutorCtx} />}{page === "projects" && <Projects cfg={cfg} />}{page === "portfolio" && <Portfolio />}{page === "settings" && <SettingsPage me={me} setMe={setMe} />}</main>
+        {me.kind === "guest" && (
+          <button onClick={() => nav("settings")} className="mt-1 text-blue-400 underline text-left">
+            Create an account to keep your progress
+          </button>
+        )}
+      </div>
+    </aside>
+    <main className="min-w-0 w-full flex-1 p-3 sm:p-4 md:p-8 pb-28 overflow-x-hidden">{page === "dashboard" && <Dashboard open={openLesson} />}{page === "roadmap" && <RoadmapPath go={i => { setCourseFocus(i); setPage("courses"); }} />}{page === "courses" && <Courses open={openLesson} exam={openQuiz} focus={courseFocus} />}{page === "exams" && <Assessments open={q => openQuiz(q, "exams")} />}{page === "lesson" && <Lesson id={lesson} quiz={openQuiz} ask={openTutor} report={setLessonTitle} back={() => nav("courses")} />}{page === "quiz" && <Quiz key={quiz.k} q={quiz.q} retry={() => openQuiz(quiz.q, quiz.from)} back={() => nav(quiz.from)} />}{page === "lab" && <Lab cfg={cfg} />}{page === "progress" && <MyProgress go={nav} openLesson={openLesson} openQuiz={q => openQuiz(q, "progress")} />}{page === "achievements" && <Achievements />}{page === "tutor" && <Tutor ctx={tutorCtx} setCtx={setTutorCtx} />}{page === "projects" && <Projects cfg={cfg} />}{page === "portfolio" && <Portfolio />}{page === "settings" && <SettingsPage me={me} setMe={setMe} />}</main>
     {page !== "tutor" && <div className="tutor-fab-wrap"><span className="tutor-tip">Ask AI Tutor</span><div className="tutor-shadow" />
       <button aria-label="Open AI Tutor" className="tutor-fab" onClick={() => { setTutorCtx(page === "lesson" && lesson ? { id: lesson, title: lessonTitle || "this lesson" } : null); setPage("tutor"); }}><img src="/tutor-bot.png" alt="" draggable="false" /></button></div>}</div>;
 }
