@@ -2,8 +2,7 @@
 // The code runs in the visitor's own browser: never on your server, and it cannot freeze the page.
 // The version is pinned on purpose. Pyodide and NumPy are downloaded once from the jsDelivr CDN and then cached by the browser.
 const BASE = self.PYODIDE_BASE || "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/";
-importScripts(BASE + "pyodide.js");
-
+importScripts("/pyodide.js");
 // Same rules as the server-side runner: run the student's code, then evaluate every test expression.
 // (No backslashes in here, because this Python sits inside a JavaScript template string.)
 const HARNESS = `
