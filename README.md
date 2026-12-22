@@ -2,7 +2,7 @@
 
 **An interactive platform that teaches deep learning from zero to advanced.** It combines structured lessons, quizzes and exams, a Python lab that runs in your browser, graded projects, spaced-repetition revision, progress analytics and an AI tutor that knows what you have already learned.
 
-**Live demo:** https://YOUR-FRONTEND-URL.vercel.app (replace with your deployed frontend address)
+**Live demo:** https://deeplearning-academy-frontend.vercel.app/
 
 > Lessons and quizzes are written with the help of AI and can contain mistakes. Please report anything that looks wrong.
 
