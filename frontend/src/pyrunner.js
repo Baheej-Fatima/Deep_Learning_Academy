@@ -2,7 +2,9 @@
 let worker = null, ready = null;
 
 function start() {
-  const w = worker = new Worker("/pyodide-worker.js");
+  const w = worker = new Worker("/pyodide-worker.js", {
+    type: "module"
+  });
   ready = new Promise((resolve, reject) => {
     w.addEventListener("message", function on(e) {
       if (e.data && e.data.type === "ready") { w.removeEventListener("message", on); resolve(); }
