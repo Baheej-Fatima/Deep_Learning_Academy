@@ -655,6 +655,7 @@ def tutor_chat(b: TutorIn, db: Session = Depends(get_db)):
 
 
 # ---------- Progress and achievements ----------
+@app.get("/api/progress")
 def progress(tz: int = 0, db: Session = Depends(get_db)):
     """tz = the browser's offset from UTC in minutes (Pakistan: 300), so days are counted in your own time."""
     rm = roadmap(db); allx = [x for l in rm for x in l["lessons"]]; total = len(allx); done_n = sum(x["done"] for x in allx)
